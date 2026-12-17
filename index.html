@@ -10,9 +10,9 @@
 :root{--ink:#141516;--paper:#e6e6e5;--line:#bcbdbd;--g:clamp(18px,4vw,48px)}
 body{margin:0;color:var(--ink);font:clamp(16px,1.7vw,20px)/1.44 Arial,Helvetica,sans-serif;letter-spacing:-.025em}
 main{margin:auto;max-width:1200px;background:var(--paper);overflow:hidden}
-header,footer,.label,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.025em;text-transform:uppercase}
-header,footer{margin:0 var(--g);padding:18px 0;border-bottom:1px solid}
-header strong{letter-spacing:-.05em;text-transform:none;font:bold 20px Arial}
+footer,.label,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.025em;text-transform:uppercase}
+footer{margin:0 var(--g);padding:18px 0;border-bottom:1px solid}
+
 a{color:inherit;text-underline-offset:4px}
 a:hover{text-decoration-thickness:2px}
 section{padding:clamp(38px,6vw,78px) var(--g);border-top:1px solid}
@@ -22,11 +22,11 @@ h1,h2{font-weight:600;line-height:.96;letter-spacing:-.065em;text-wrap:balance}
 h1{font-size:clamp(54px,8.65vw,106px)}
 h2{font-size:clamp(38px,6.1vw,76px)}
 h3{font-size:1.2em;line-height:1.14;letter-spacing:-.04em;margin-bottom:8px}
-.intro,.split,.pair,.trio,.stats{display:grid;gap:clamp(18px,3vw,40px)}
+.intro,.split,.pair,.trio{display:grid;gap:clamp(18px,3vw,40px)}
 .intro{grid-template-columns:1.4fr 1fr;align-items:end;margin-bottom:var(--g)}
 .intro p{max-width:38ch}
-.intro a{font-size:.84em;font-weight:600;display:flex;justify-content:space-between;border-top:1px solid;margin-top:20px;padding-top:10px;text-decoration:none}
-.intro a:hover{text-decoration:underline}
+
+
 .frame{position:relative;overflow:hidden;border-radius:15px;background:#d6d6d6}
 img{display:block;width:100%;height:auto}
 [data-gif]{aspect-ratio:auto;object-fit:contain}
@@ -34,11 +34,11 @@ img{display:block;width:100%;height:auto}
 .hero:after{content:"";position:absolute;inset:5%;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;background-size:22px 2px;background-repeat:no-repeat;border-inline:2px solid transparent;pointer-events:none}
 .hero:before{content:"";position:absolute;inset:5%;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;background-size:2px 22px;background-repeat:no-repeat}
 figcaption{padding:12px 0 0;font-size:11px}
-.stats,.trio{grid-template-columns:repeat(3,1fr)}
-.stats{border-top:1px solid;margin:0 var(--g);gap:0}
-.stats div{padding:20px 10px 24px 0}
-.stats b{display:block;font-size:clamp(22px,3vw,36px);letter-spacing:-.05em;line-height:1.15}
-.stats span{font-size:.8em}
+.trio{grid-template-columns:repeat(3,1fr)}
+
+
+
+
 .split{grid-template-columns:1fr 1.45fr;align-items:center}
 .split h2{margin-bottom:24px}
 .split p+p{margin-top:14px}
@@ -54,25 +54,40 @@ figcaption{padding:12px 0 0;font-size:11px}
 footer{border:0;border-top:1px solid}
 @media(max-width:680px){
 .intro,.split{grid-template-columns:1fr}.intro p{max-width:none}.pair{grid-template-columns:1fr}
-header,footer,.label{font-size:10px}header strong{font-size:17px}
+footer,.label{font-size:10px}
 .trio{grid-template-columns:1fr}.trio figure{display:grid;grid-template-columns:45% 1fr;gap:0 12px}.trio .frame{grid-row:span 2;align-self:start}.trio figcaption{padding:0;align-items:end}
-.stats span{font-size:13px;display:block;margin-top:5px}.stats b{font-size:21px}
+
 .frame{border-radius:10px}.hero img{aspect-ratio:16/9}
 }
-@media(max-width:400px){header span{max-width:14ch;text-align:right}.steps p{grid-template-columns:1fr;gap:3px}}
+@media(max-width:400px){.steps p{grid-template-columns:1fr;gap:3px}}
+
+.sale{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px var(--g);background:#8c1925;color:white;font-size:clamp(16px,2.65vw,31px);font-weight:bold;letter-spacing:-.04em;text-decoration:none}
+.sale strong{font-size:1.13em;white-space:nowrap;text-transform:uppercase}
+.sale:hover span{text-decoration:underline}
+.gift{font-weight:bold;margin-bottom:12px}
+#sale{background:#f5f4f0}
+#sale h2{color:#8c1925}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
+.shop a{display:block;color:inherit;text-decoration:none}
+.shop img{border-radius:10px;aspect-ratio:2/1;object-fit:cover}
+.shop b{display:flex;justify-content:space-between;gap:5px;margin:12px 0 5px;line-height:1.15}
+.shop b:after{content:"↗";font-weight:400}
+.shop a:hover b{text-decoration:underline}
+.shop small{display:block;font-size:.81em;line-height:1.4;color:#464646}
+@media(max-width:760px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.shop{grid-template-columns:1fr}.sale{font-size:15px}.sale strong{font-size:16px}}
 </style>
 </head>
 <body>
 <main id="top">
-<header><strong>Physical Camera</strong><span>Lazy3D &nbsp;·&nbsp; Blender add-on</span></header>
+<a class="sale" href="#sale"><span>Lazy 3D Christmas Sale</span><strong>60% off all add-ons</strong></a>
 <section>
 <div class="intro"><h1>Walk into<br>your shot.</h1>
-<div><p>Ever found a great camera move while just walking around your scene? Physical Camera lets you record it. You can also add camera shake to a shot you’ve already animated.</p>
-<a href="#motion">Explore Camera Motion <span>↓</span></a></div></div>
+<div><p class="gift">My Christmas gift to you is Physical Camera. It’s free.</p><p>Ever found a great camera move while just walking around your scene? Physical Camera lets you record it. You can also add camera shake to a shot you’ve already animated.</p>
+</div></div>
 <figure><div class="frame hero"><img src="media/hero.png" data-gif="hero" alt="View through a row of sunlit orange arches in Blender"></div>
-<figcaption><span>Camera Shake &amp; FPS Controller</span><span>Blender 5.2</span></figcaption></figure>
+<figcaption><span>Camera Shake &amp; FPS Controller</span></figcaption></figure>
 </section>
-<div class="stats"><div><b>89</b><span>Camera motion presets</span></div><div><b>5</b><span>Walking styles</span></div><div><b>2</b><span>Movement modes</span></div></div>
 <section class="dark" id="motion">
 <div class="intro"><h2>How steady<br>is your hand?</h2><p>Try a little shoulder movement on a close-up. For a chase, let the camera bounce with each step. Drag Influence down to zero to see your original shot again.</p></div>
 <div class="frame"><img loading="lazy" src="media/motion.png" data-gif="motion" alt="Animated preset browser in Blender"></div>
@@ -87,7 +102,7 @@ header,footer,.label{font-size:10px}header strong{font-size:17px}
 <div class="pair" style="margin-top:32px"><div><h3>Simple</h3><p>Walk through an interior, then switch to flight for a view from above.</p></div><div><h3>Enhanced</h3><p>Feel the camera settle as you stop. Pick Gimbal for a smooth walk or Handheld to bring out each footstep.</p></div></div>
 </section>
 <section class="dark split">
-<div><span class="label">Xbox &amp; PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
+<div><span class="label">Mouse &amp; keyboard · Xbox · PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Use WASD to move and the mouse to look around. Press T to play and B to record.</p><p>On a gamepad, steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
 <div class="frame"><img loading="lazy" src="media/pad.png" data-gif="pad" alt="Gamepad controls in the Blender viewport" style="aspect-ratio:960/464"></div>
 </section>
 <section>
@@ -97,6 +112,37 @@ header,footer,.label{font-size:10px}header strong{font-size:17px}
 <p><b>Bake</b><span>Record from the start of the timeline or the current frame. Press B again to stop.</span></p>
 <p><b>Apply</b><span>Press Enter to keep the take. Want another go? Esc restores the camera and its original animation.</span></p></div>
 </section>
+<section id="sale">
+<div class="intro"><h2>Christmas Sale<br>60% off</h2><p>Thanks for supporting Lazy 3D this year. Physical Camera is yours for free. If you’re looking for something to use on your next shot, here are nine of my most popular Blender add-ons.</p></div>
+<div class="shop">
+<a href="https://superhivemarket.com/products/project-damage--procedural-destruction-toolkit" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/project-damage.jpg">
+<b>Project Damage</b><small>Chip a concrete edge, crack a wall or expose the structure underneath.</small></a>
+<a href="https://superhivemarket.com/products/lazyrealismfx" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/lazy-realism-fx.jpg">
+<b>Lazy Realism FX</b><small>Add the small imperfections that make a clean render feel lived in.</small></a>
+<a href="https://superhivemarket.com/products/light-master-pro" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/light-master-pro.jpg">
+<b>Light Master Pro</b><small>Shape the light around your subject and draw the eye where you want it.</small></a>
+<a href="https://superhivemarket.com/products/physical-fog-addon" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/physical-fog.jpg">
+<b>Physical Fog</b><small>Let distant buildings fade into mist while the foreground stays clear.</small></a>
+<a href="https://superhivemarket.com/products/lazy-composer-2-pro" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/lazy-composer-2.jpg">
+<b>Lazy Composer 2</b><small>Try different film looks on the same render.</small></a>
+<a href="https://superhivemarket.com/products/fauna-master-pro" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/fauna-master-pro.jpg">
+<b>Fauna Master Pro</b><small>Bring a landscape to life with moving animals.</small></a>
+<a href="https://superhivemarket.com/products/physical-weather-master" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/physical-weather-fx.jpg">
+<b>Physical Weather FX</b><small>Change the weather and see how it transforms the mood of the shot.</small></a>
+<a href="https://superhivemarket.com/products/water-vfx-master-real-time-fluid-effects" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/water-vfx-master.jpg">
+<b>Water VFX Master</b><small>Add moving water effects to the action in your scene.</small></a>
+<a href="https://superhivemarket.com/products/physical-water-deluxe" target="_blank" rel="noopener noreferrer">
+<img loading="lazy" decoding="async" alt="" src="media/covers/physical-water-fx.jpg">
+<b>Physical Water FX</b><small>Build a water surface for a quiet lake or an open sea.</small></a>
+</div></section>
 <footer><span>Physical Camera by Lazy3D</span><a href="#top">Back to top ↑</a></footer>
 </main>
 <script>
