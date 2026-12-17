@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical Camera | Camera Shake &amp; FPS Controller for Blender</title>
+<meta name="description" content="Walk through your Blender scene with a mouse or gamepad, record a take on your camera and add handheld motion to existing shots.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#141516;--paper:#e6e6e5;--line:#bcbdbd;--g:clamp(18px,4vw,48px)}
+body{margin:0;color:var(--ink);font:clamp(16px,1.7vw,20px)/1.44 Arial,Helvetica,sans-serif;letter-spacing:-.025em}
+main{margin:auto;max-width:1200px;background:var(--paper);overflow:hidden}
+header,footer,.label,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.025em;text-transform:uppercase}
+header,footer{margin:0 var(--g);padding:18px 0;border-bottom:1px solid}
+header strong{letter-spacing:-.05em;text-transform:none;font:bold 20px Arial}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+section{padding:clamp(38px,6vw,78px) var(--g);border-top:1px solid}
+section:first-of-type{border:0;padding-top:clamp(24px,4vw,58px);padding-bottom:var(--g)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:600;line-height:.96;letter-spacing:-.065em;text-wrap:balance}
+h1{font-size:clamp(54px,8.65vw,106px)}
+h2{font-size:clamp(38px,6.1vw,76px)}
+h3{font-size:1.2em;line-height:1.14;letter-spacing:-.04em;margin-bottom:8px}
+.intro,.split,.pair,.trio,.stats{display:grid;gap:clamp(18px,3vw,40px)}
+.intro{grid-template-columns:1.4fr 1fr;align-items:end;margin-bottom:var(--g)}
+.intro p{max-width:38ch}
+.intro a{font-size:.84em;font-weight:600;display:flex;justify-content:space-between;border-top:1px solid;margin-top:20px;padding-top:10px;text-decoration:none}
+.intro a:hover{text-decoration:underline}
+.frame{position:relative;overflow:hidden;border-radius:15px;background:#d6d6d6}
+img{display:block;width:100%;height:auto}
+[data-gif]{aspect-ratio:auto;object-fit:contain}
+.hero img{aspect-ratio:2/1;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:5%;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;background-size:22px 2px;background-repeat:no-repeat;border-inline:2px solid transparent;pointer-events:none}
+.hero:before{content:"";position:absolute;inset:5%;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom;background-size:2px 22px;background-repeat:no-repeat}
+figcaption{padding:12px 0 0;font-size:11px}
+.stats,.trio{grid-template-columns:repeat(3,1fr)}
+.stats{border-top:1px solid;margin:0 var(--g);gap:0}
+.stats div{padding:20px 10px 24px 0}
+.stats b{display:block;font-size:clamp(22px,3vw,36px);letter-spacing:-.05em;line-height:1.15}
+.stats span{font-size:.8em}
+.split{grid-template-columns:1fr 1.45fr;align-items:center}
+.split h2{margin-bottom:24px}
+.split p+p{margin-top:14px}
+.dark{color:white;background:#191a1c;border-color:#191a1c}
+.dark .frame{background:#242527}
+.label{margin-bottom:24px;justify-content:flex-start}
+.pair{grid-template-columns:1fr 1fr}
+.trio{margin-top:32px;gap:16px}
+.trio figcaption{font:bold 17px Arial;text-transform:none;letter-spacing:-.03em}
+.trio p,.pair p{font-size:.9em;margin-top:6px}
+.steps{margin-top:34px;border-top:1px solid}
+.steps p{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:24% 1fr;gap:10px}
+footer{border:0;border-top:1px solid}
+@media(max-width:680px){
+.intro,.split{grid-template-columns:1fr}.intro p{max-width:none}.pair{grid-template-columns:1fr}
+header,footer,.label{font-size:10px}header strong{font-size:17px}
+.trio{grid-template-columns:1fr}.trio figure{display:grid;grid-template-columns:45% 1fr;gap:0 12px}.trio .frame{grid-row:span 2;align-self:start}.trio figcaption{padding:0;align-items:end}
+.stats span{font-size:13px;display:block;margin-top:5px}.stats b{font-size:21px}
+.frame{border-radius:10px}.hero img{aspect-ratio:16/9}
+}
+@media(max-width:400px){header span{max-width:14ch;text-align:right}.steps p{grid-template-columns:1fr;gap:3px}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><strong>Physical Camera</strong><span>Lazy3D &nbsp;·&nbsp; Blender add-on</span></header>
+<section>
+<div class="intro"><h1>Walk into<br>your shot.</h1>
+<div><p>Ever found a great camera move while just walking around your scene? Physical Camera lets you record it. You can also add camera shake to a shot you’ve already animated.</p>
+<a href="#motion">Explore Camera Motion <span>↓</span></a></div></div>
+<figure><div class="frame hero"><img src="media/hero.png" data-gif="hero" alt="View through a row of sunlit orange arches in Blender"></div>
+<figcaption><span>Camera Shake &amp; FPS Controller</span><span>Blender 5.2</span></figcaption></figure>
+</section>
+<div class="stats"><div><b>89</b><span>Camera motion presets</span></div><div><b>5</b><span>Walking styles</span></div><div><b>2</b><span>Movement modes</span></div></div>
+<section class="dark" id="motion">
+<div class="intro"><h2>How steady<br>is your hand?</h2><p>Try a little shoulder movement on a close-up. For a chase, let the camera bounce with each step. Drag Influence down to zero to see your original shot again.</p></div>
+<div class="frame"><img loading="lazy" src="media/motion.png" data-gif="motion" alt="Animated preset browser in Blender"></div>
+<div class="trio">
+<figure><div class="frame"><img loading="lazy" src="media/neutral.jpg" data-gif="neutral" alt="Original camera path"></div><figcaption>Neutral</figcaption><p>Your move, exactly as you keyed it.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/shoulder.jpg" data-gif="shoulder" alt="Shoulder camera example"></div><figcaption>Shoulder Camera</figcaption><p>Watch the edges of the frame drift as the operator shifts their weight.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/road.jpg" data-gif="road" alt="Bumpy road example"></div><figcaption>Bumpy Road</figcaption><p>Give a car shot the uneven rhythm of the road beneath it.</p></figure>
+</div></section>
+<section id="controller">
+<div class="intro"><h2>Take the<br>long way round.</h2><p>Press <b>Move</b> and use WASD and your mouse, or pick up a gamepad. Lean around a corner, crouch under a beam and zoom in as you approach your subject.</p></div>
+<div class="frame"><img loading="lazy" src="media/walk.png" data-gif="walk" alt="Five motion previews showing the same walk forward"></div>
+<div class="pair" style="margin-top:32px"><div><h3>Simple</h3><p>Walk through an interior, then switch to flight for a view from above.</p></div><div><h3>Enhanced</h3><p>Feel the camera settle as you stop. Pick Gimbal for a smooth walk or Handheld to bring out each footstep.</p></div></div>
+</section>
+<section class="dark split">
+<div><span class="label">Xbox &amp; PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
+<div class="frame"><img loading="lazy" src="media/pad.png" data-gif="pad" alt="Gamepad controls in the Blender viewport" style="aspect-ratio:960/464"></div>
+</section>
+<section>
+<div class="intro"><h2>Keep the<br>good take.</h2><p>Time your move to a character’s entrance or follow a car as it turns the corner. The recording goes straight onto the selected camera as editable Blender keyframes.</p></div>
+<div class="frame"><img loading="lazy" src="media/bake.png" data-gif="bake" alt="Camera view with Play and Bake controls"></div>
+<div class="steps"><p><b>Play</b><span>Rehearse while the scene runs. Find the right moment to move.</span></p>
+<p><b>Bake</b><span>Record from the start of the timeline or the current frame. Press B again to stop.</span></p>
+<p><b>Apply</b><span>Press Enter to keep the take. Want another go? Esc restores the camera and its original animation.</span></p></div>
+</section>
+<footer><span>Physical Camera by Lazy3D</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+// Add the names of finished GIFs here, e.g. ['hero', 'walk'].
+const ready = [];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const image of document.querySelectorAll('[data-gif]')) {
+    if (!ready.includes(image.dataset.gif)) continue;
+    const poster=image.src;
+    image.onerror=()=>{image.onerror=null;image.src=poster};
+    image.src='media/'+image.dataset.gif+'.gif';
+  }
+}
+</script>
+</body></html>
