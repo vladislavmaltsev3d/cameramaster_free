@@ -61,12 +61,54 @@ footer,.label{font-size:10px}
 }
 @media(max-width:400px){.steps p{grid-template-columns:1fr;gap:3px}}
 
-.sale{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px var(--g);background:#8c1925;color:white;font-size:clamp(16px,2.65vw,31px);font-weight:bold;letter-spacing:-.04em;text-decoration:none}
-.sale strong{font-size:1.13em;white-space:nowrap;text-transform:uppercase}
-.sale:hover span{text-decoration:underline}
+.sale{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;place-items:center;min-height:clamp(174px,22vw,284px);
+  padding:clamp(18px,2.2vw,28px) 0;color:#fffae9;text-align:center;text-decoration:none;
+  background:radial-gradient(ellipse at 50% 108%,#ff4360 0%,transparent 62%),
+             linear-gradient(110deg,#c90641,#ec1649 46%,#df0c40 78%,#c5053d)
+}
+@media(min-width:1201px){
+  main{overflow:visible}
+  .sale{margin-inline:clamp(-60px,calc(600px - 50vw + 10px),0px);border-radius:15px}
+}
+.sale:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.sale::before{
+  content:"";position:absolute;inset:0;z-index:-3;opacity:.72;
+  background:radial-gradient(circle at 14% 34%,#ffebc6 1.2px,transparent 1.9px) 0 0/143px 113px,
+             radial-gradient(circle at 83% 70%,#fffbea 1px,transparent 1.5px) 0 0/101px 83px,
+             radial-gradient(circle at 46% 52%,#fff9 1.6px,transparent 2.2px) 0 0/185px 147px;
+  mask-image:linear-gradient(90deg,black 22%,transparent 41%,transparent 59%,black 78%)
+}
+.sale img{position:absolute;z-index:-1;pointer-events:none;object-fit:contain;filter:drop-shadow(0 8px 8px #60001d55)}
+.sale-tree,.sale-stocking{-webkit-mask-image:linear-gradient(to right,transparent,#000 17%,#000 81%,transparent);mask-image:linear-gradient(to right,transparent,#000 17%,#000 81%,transparent)}
+.sale-tree{left:3%;bottom:0;width:25%;height:98%}
+.sale-stocking{right:3.5%;bottom:-1%;width:24%;height:105%;transform:rotate(7deg)}
+.sale-copy{display:grid;justify-items:center;gap:clamp(9px,1vw,14px)}
+.sale-title{display:flex;align-items:center;gap:1em;font-size:clamp(12px,1.4vw,18px);font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.sale-title:before,.sale-title:after{content:"";width:2.3em;height:1px;background:#ffe5bdba}
+.sale strong{font-size:clamp(68px,10.2vw,132px);line-height:.96;font-weight:700;letter-spacing:-.055em;padding-right:.07em;padding-bottom:.045em}
+.sale-link{display:inline-flex;align-items:center;gap:.8em;background:#fffae9;color:#ab0035;border-radius:40px;padding:.7em 1.4em;font-size:clamp(14px,1.42vw,18px);font-weight:700;letter-spacing:-.025em}
+.sale-link svg{width:1em;height:1em}
+.sale:hover .sale-link{background:white;color:#840024}
+.glint{position:absolute;z-index:-2;width:clamp(12px,1.65vw,22px);aspect-ratio:1;background:#ffe6a3;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 39%)}
+.glint:nth-of-type(1){left:5%;top:20%}
+.glint:nth-of-type(2){left:28%;bottom:24%;width:1.1%}
+.glint:nth-of-type(3){right:29%;top:28%}
+.glint:nth-of-type(4){right:4%;top:16%;width:1.1%}
+@media(max-width:680px){
+  .sale{min-height:clamp(158px,32vw,200px);padding:17px 0 21px}
+  .sale-tree{left:-1%;width:26%;height:82%;object-position:center bottom;bottom:1%}
+  .sale-stocking{right:0;bottom:1%;height:92%;width:25%;object-position:center bottom}
+  .sale-title{font-size:clamp(11px,2.35vw,14px);gap:.65em}
+  .sale-title:before,.sale-title:after{width:1.5em}
+  .sale strong{font-size:clamp(41px,12.6vw,80px)}
+  .sale-link{font-size:clamp(12px,2.6vw,15px);padding:.66em 1em;gap:.5em}
+  .glint:nth-of-type(2),.glint:nth-of-type(3){display:none}
+}
 .gift{font-weight:bold;margin-bottom:12px}
 #sale{background:#f5f4f0}
-#sale h2{color:#8c1925}
+#sale h2{color:#cc093e}
 .shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
 .shop a{display:block;color:inherit;text-decoration:none}
 .shop img{border-radius:10px;aspect-ratio:2/1;object-fit:cover}
@@ -75,7 +117,7 @@ footer,.label{font-size:10px}
 .shop a:hover b{text-decoration:underline}
 .shop small{display:block;font-size:.81em;line-height:1.4;color:#464646}
 @media(max-width:760px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.shop{grid-template-columns:1fr}.sale{font-size:15px}.sale strong{font-size:16px}}
+@media(max-width:480px){.shop{grid-template-columns:1fr}}
 
 .demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}
 .demos figure:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
@@ -99,7 +141,6 @@ footer,.label{font-size:10px}
 </head>
 <body>
 <main id="top">
-<a class="sale" href="#sale"><span>Lazy 3D Christmas Sale</span><strong>60% off all add-ons</strong></a>
 <section>
 <div class="intro"><h1>Walk into<br>your shot.</h1>
 <div><p class="gift">My Christmas gift to you is Physical Camera. It’s free.</p><p>Ever found a great camera move while just walking around your scene? Physical Camera lets you record it. You can also add camera shake to a shot you’ve already animated.</p>
@@ -108,6 +149,19 @@ footer,.label{font-size:10px}
 <figcaption><span>Camera Shake &amp; FPS Controller</span></figcaption></figure>
 </section>
 
+<a class="sale" id="christmas" href="#sale" aria-label="Lazy 3D Christmas Sale — 60% off all add-ons. View the offers">
+  <img class="sale-tree" src="media/Tree-Gifts-web-1000.webp" width="1000" height="1105" alt="">
+  <i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
+  <i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
+  <span class="sale-copy">
+    <span class="sale-title">Lazy 3D Christmas Sale</span>
+    <strong>60% off</strong>
+    <span class="sale-link">Shop all add-ons
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7"/></svg>
+    </span>
+  </span>
+  <img class="sale-stocking" src="media/Stocking-web-1000.webp" width="1000" height="1255" alt="">
+</a>
 <section id="controller" class="dark">
 <span class="label">Enhanced FPS Controller</span>
 <div class="intro"><h2>Walk the set.</h2><p>Select your camera, enable <b>Physical Camera</b> and open <b>FPS Controller</b>. Choose <b>Enhanced</b>, click <b>Move</b> and you’re in. Walk with WASD and look around with the mouse.</p></div>
