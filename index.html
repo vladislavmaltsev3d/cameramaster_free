@@ -61,115 +61,103 @@ footer,.label{font-size:10px}
 }
 @media(max-width:400px){.steps p{grid-template-columns:1fr;gap:3px}}
 
-/* Christmas gift */
 .sale{
-  --stage:clamp(210px,26vw,340px);
-  position:relative;isolation:isolate;overflow:hidden;height:var(--stage);
-  color:#fff9e6;text-align:center;
-  background:radial-gradient(ellipse at 50% 108%,#ff5269,transparent 65%),
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;place-items:center;min-height:clamp(174px,22vw,284px);
+  padding:clamp(18px,2.2vw,28px) 0;color:#fffae9;text-align:center;text-decoration:none;
+  background:radial-gradient(ellipse at 50% 108%,#ff4360 0%,transparent 62%),
              linear-gradient(110deg,#c90641,#ec1649 46%,#df0c40 78%,#c5053d)
 }
 @media(min-width:1201px){
   main{overflow:visible}
   .sale{margin-inline:clamp(-60px,calc(600px - 50vw + 10px),0px);border-radius:15px}
 }
+.sale:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .sale::before{
   content:"";position:absolute;inset:0;z-index:-3;opacity:.72;
   background:radial-gradient(circle at 14% 34%,#ffebc6 1.2px,transparent 1.9px) 0 0/143px 113px,
              radial-gradient(circle at 83% 70%,#fffbea 1px,transparent 1.5px) 0 0/101px 83px,
              radial-gradient(circle at 46% 52%,#fff9 1.6px,transparent 2.2px) 0 0/185px 147px;
-  mask-image:linear-gradient(90deg,black,transparent 30%,black 50%,transparent 70%,black)
+  mask-image:linear-gradient(90deg,black 22%,transparent 41%,transparent 59%,black 78%)
 }
-.sale button{font:inherit;background:none;border:0;color:inherit;padding:0;cursor:pointer}
-.sale :focus-visible{outline:3px solid #fff;outline-offset:4px}
-.sale .unwrap{position:absolute;inset:0;width:100%;height:100%;z-index:5;outline-offset:-6px}
-.sale [hidden]{display:none!important}
-.sale .invitation{position:absolute;top:50%;right:51%;transform:translateY(-50%);white-space:nowrap;display:grid;justify-items:start;gap:clamp(14px,1.7vw,22px)}
-.invitation strong{font-size:clamp(48px,6.6vw,88px);line-height:.93;letter-spacing:-.06em;text-align:left}
-.invitation em{font:italic 1.08em/.9 Georgia,serif;letter-spacing:-.06em}
-.sale-link{display:inline-flex;align-items:center;justify-content:center;gap:.7em;background:#fff9e6;color:#a30733;border-radius:40px;padding:.74em 1.35em;font-size:clamp(14px,1.4vw,18px);font-weight:700;letter-spacing:-.02em;text-decoration:none}
-.sale-link:hover,.unwrap:hover .sale-link{background:white;color:#7f0024}
-.gift-stage{pointer-events:none;position:absolute;left:50%;top:0;width:var(--stage);height:var(--stage);transform:translateX(-50%)}
-.gift-stage img{position:absolute;filter:drop-shadow(0 8px 7px #62001b44);pointer-events:none}
-.gift-body{position:absolute;inset:14% 0 -14%}
-.gift-lid,.gift-whole{width:62.5%;left:18.75%;top:18.75%}
-.gift-base{left:0;top:0}
-.gift-whole,.gift-lid{opacity:0}
-.gift-stage .gift-whole{transform-origin:50% 85%}
-.surprise{position:absolute;inset:0;clip-path:polygon(-60% -30%,160% -30%,160% 100%,74% 100%,74% 43%,51% 50%,26% 43%,26% 100%,-60% 100%)}
-.sale-tree,.sale-stocking{mask-image:linear-gradient(to right,transparent,#000 17%,#000 81%,transparent)}
-.sale-tree{width:46%;left:-13%;bottom:57%;transform:rotate(-10deg)}
-.sale-stocking{width:43%;right:-10%;bottom:57%;transform:rotate(12deg)}
-.offer{position:absolute;top:50%;transform:translateY(-50%);width:32%;display:grid;justify-items:center;gap:clamp(10px,1.5vw,20px)}
-.offer-left{left:1%}.offer-right{right:1%}
-.offer small{font-size:clamp(12px,1.25vw,17px);letter-spacing:.065em;text-transform:uppercase;font-weight:bold}
-.offer strong{font-size:min(6.6vw,88px);line-height:.95;letter-spacing:-.065em;white-space:nowrap}
-.offer-right strong{font-size:min(5.1vw,68px);line-height:1.23}
-.sale .again{position:absolute;right:6px;bottom:6px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
-.again:hover{background:#ffffff24}
-.glint{position:absolute;z-index:-1;width:clamp(12px,1.65vw,22px);aspect-ratio:1;background:#ffe6a3;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 39%)}
-.glint:nth-of-type(1){left:5%;top:18%}
-.glint:nth-of-type(2){left:29%;bottom:18%;width:1.1%}
-.glint:nth-of-type(3){right:29%;top:16%}
-.glint:nth-of-type(4){right:4%;top:45%;width:1.1%}
-.sale.waiting .gift-body{transform:translate(78%,-14%) scale(1.7)}
-.sale.waiting .gift-whole{opacity:1;animation:shakePresent 2.45s ease-in-out infinite}
-.waiting :is(.gift-base,.surprise,.offer){visibility:hidden}
-.playing .invitation{animation:hideInvite .26s ease-in both}
-.playing .gift-body{animation:centerGift .64s cubic-bezier(.45,0,.24,1) both}
-.playing .gift-whole{animation:hideInvite .09s .67s both}
-.playing .gift-lid{animation:flyLid .68s .65s cubic-bezier(.2,.7,.42,1) both}
-.playing .gift-base{animation:openBase .23s .67s both}
-.playing .sale-tree{--dx:87%;--turn:-10deg;animation:jumpOut .85s .81s both}
-.playing .sale-stocking{--dx:-90%;--turn:12deg;animation:jumpOut .87s .9s both}
-.playing .offer{animation:revealOffer .54s 1.18s both}
-.playing .offer-right{animation-delay:1.29s}
-@keyframes shakePresent{
-  0%,8%,32%,100%{transform:rotate(0)}
-  12%,21%{transform:rotate(-5deg)}
-  16%,25%{transform:rotate(5deg)}
-  29%{transform:rotate(-2deg)}
+.sale-art{position:absolute;z-index:-1;pointer-events:none;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 6px #60001d35)}
+.sale-art img{
+  width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;flex:none;
+  -webkit-mask-image:var(--fade);mask-image:var(--fade);
 }
-@keyframes centerGift{
-  from{transform:translate(78%,-14%) scale(1.7)}
-  78%{transform:translate(0,2%) scale(1.06,.92)}
-  to{transform:none}
+.sale-tree{
+  --fade:linear-gradient(black 76%,transparent 84%),
+    radial-gradient(ellipse 49% 15% at 49% 86%,black 46%,#0009 65%,#0002 86%,transparent 100%),
+    radial-gradient(ellipse 31% 21% at 34% 81%,black 90%,transparent 100%);
 }
-@keyframes hideInvite{from{opacity:1}to{opacity:0}}
-@keyframes openBase{from{opacity:0;transform:scale(.88,.96)}to{opacity:1;transform:none}}
-@keyframes flyLid{
-  0%{opacity:0}4%{opacity:1;transform:none}
-  75%{opacity:1}100%{opacity:0;transform:translate(86%,-185%) rotate(53deg)}
+.sale-stocking{
+  --fade:linear-gradient(black 66%,transparent 76%),
+    radial-gradient(ellipse 49% 17% at 51% 79%,black 54%,#0008 72%,#0002 87%,transparent 100%);
 }
-@keyframes jumpOut{
-  0%{opacity:0;transform:translate(var(--dx),65%) scale(.12)}
-  11%{opacity:1}
-  66%{transform:translate(0,-3%) rotate(var(--turn)) scale(1.02)}
-  85%{transform:translate(0,2%) rotate(var(--turn)) scale(.98)}
-  100%{transform:rotate(var(--turn))}
+.sale-tree{left:3%;bottom:0;width:25%;height:98%}
+.sale-stocking{right:3.5%;bottom:-1%;width:24%;height:105%;transform:rotate(7deg)}
+.sale-copy{display:grid;justify-items:center;gap:clamp(9px,1vw,14px)}
+.sale-title{font-size:clamp(20px,3.15vw,41px);font-weight:700;line-height:1;letter-spacing:calc(-.045em + min(2px,.065em));text-transform:uppercase;white-space:nowrap;transform-origin:center}
+.sale strong{font-size:clamp(68px,10.2vw,132px);line-height:.96;font-weight:700;letter-spacing:-.055em;padding-right:.07em;padding-bottom:.045em}
+.sale-link{display:inline-flex;align-items:center;gap:.8em;background:#fffae9;color:#ab0035;border-radius:40px;padding:.7em 1.4em;font-size:clamp(14px,1.42vw,18px);font-weight:700;letter-spacing:-.025em}
+.sale-link svg{width:1em;height:1em}
+.sale:hover .sale-link{background:white;color:#840024}
+.glint{position:absolute;z-index:-2;width:clamp(12px,1.65vw,22px);aspect-ratio:1;background:#ffe6a3;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 39%)}
+.glint:nth-of-type(1){left:5%;top:26%;--speed:11s;--phase:-6s}
+.glint:nth-of-type(2){left:28%;bottom:24%;width:1.1%;--speed:14s;--phase:-3s}
+.glint:nth-of-type(3){right:29%;top:28%;--speed:12s;--phase:-9s}
+.glint:nth-of-type(4){right:5%;top:23%;width:1.1%;--speed:15s;--phase:-6s}
+@media (prefers-reduced-motion:no-preference){
+  .sale::before{animation:snowDrift 24s linear infinite}
+  .glint{animation:starDrift var(--speed) linear var(--phase) infinite}
+  .sale-art img{transform-origin:50% 52%}
+  .sale-tree img{animation:treeDrift 12s steps(1,end) -2s infinite}
+  .sale-stocking img{animation:sockDrift 11s steps(1,end) -6s infinite}
 }
-@keyframes revealOffer{from{opacity:0;transform:translateY(-38%)}to{opacity:1;transform:translateY(-50%)}}
-@media(max-width:740px){
-  .sale{--stage:clamp(185px,53vw,248px);height:calc(var(--stage) + 145px)}
-  .sale .invitation{top:calc(var(--stage) + 66px);right:0;width:100%;justify-items:center;gap:16px}
-  .invitation strong{font-size:clamp(32px,9vw,54px)}
-  .invitation br{display:none}
-  .invitation em{margin-left:.12em}
-  .sale.waiting .gift-body{transform:translateY(-14%) scale(1.7)}
-  @keyframes centerGift{from{transform:translateY(-14%) scale(1.7)}to{transform:none}}
-  .offer{width:50%;top:calc(var(--stage) + 69px);gap:10px}
-  .offer-left{left:0}.offer-right{right:0}
-  .offer small{font-size:clamp(10px,2.52vw,14px);letter-spacing:.01em}
-  .offer strong{font-size:clamp(30px,9.7vw,54px)}
-  .offer-right strong{font-size:clamp(23px,7.45vw,42px)}
-  .sale-link{padding:.75em 1em;font-size:clamp(12px,3vw,16px);min-height:40px;gap:.4em}
-  .sale .again{top:2px;right:2px}
-  .glint:nth-of-type(3){right:16%}
+@keyframes snowDrift{
+  to{background-position:143px -113px,101px -83px,185px -147px}
 }
-@media(prefers-reduced-motion:reduce){.sale *{animation:none!important}}
+@keyframes starDrift{
+  0%{transform:translate(-32px,30px) scale(.5);opacity:0}
+  24%{opacity:.9}
+  50%{transform:translate(0,0) scale(1);opacity:1}
+  76%{opacity:.85}
+  100%{transform:translate(32px,-30px) scale(.5);opacity:0}
+}
+@media(max-width:680px){
+  .sale{min-height:clamp(158px,32vw,200px);padding:17px 0 21px}
+  .sale-art{align-items:flex-end}
+  .sale-tree{left:-1%;width:26%;height:82%;object-position:center bottom;bottom:1%}
+  .sale-stocking{right:0;bottom:1%;height:92%;width:25%;object-position:center bottom}
+  .sale-title{font-size:clamp(12px,3.9vw,25px)}
+  .sale strong{font-size:clamp(41px,12.6vw,80px)}
+  .sale-link{font-size:clamp(12px,2.6vw,15px);padding:.66em 1em;gap:.5em}
+  .glint:nth-of-type(2),.glint:nth-of-type(3){display:none}
+}
 .gift{font-weight:bold;margin-bottom:12px}
 #sale{background:#f5f4f0}
-#sale h2{color:#cc093e}
+#sale .holiday-head{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:3%;margin-bottom:clamp(22px,3vw,40px)}
+.holiday-head h2{color:#b00739;font-size:clamp(38px,6.65vw,82px);letter-spacing:-.06em}
+.holiday-head strong{display:block;color:#ce063f;font-size:1.43em;letter-spacing:-.075em;line-height:1}
+.holiday-head p{max-width:49ch;margin-top:20px;line-height:1.5}
+.holiday-tree{position:relative;width:100%;height:auto;left:auto;max-width:350px;justify-self:center}
+.holiday-tree img{-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.holiday-tree:before,.holiday-tree:after{content:"";position:absolute;background:#cf1646;width:8%;aspect-ratio:1;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.holiday-tree:before{top:26%;left:10%}
+.holiday-tree:after{right:7%;top:12%;width:5%}
+.patreon-gift{display:flex;align-items:center;justify-content:space-between;gap:28px;background:#1b1819;color:#fffaf0;border-radius:16px;padding:clamp(22px,3vw,38px);margin-bottom:var(--g)}
+.patreon-gift h3{font-size:clamp(24px,2.7vw,34px);line-height:1.08;text-wrap:balance}
+.patreon-gift p{font-size:clamp(15px,1.5vw,18px);max-width:60ch;margin-top:10px;color:#e3ddda}
+.patreon-gift a{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;background:#fff9e6;color:#24171a;border-radius:40px;padding:14px 21px;text-decoration:none;font-size:clamp(15px,1.4vw,18px);font-weight:bold}
+.patreon-gift a:hover{background:#fff;color:#b00739}
+@media(max-width:780px){
+  .patreon-gift{flex-direction:column;align-items:flex-start;gap:20px}
+  #sale .holiday-head{grid-template-columns:1fr;gap:12px;text-align:center}
+  #sale .holiday-tree{grid-row:1;max-width:172px;left:auto;bottom:auto;height:auto;width:100%}
+  .holiday-head h2{font-size:clamp(35px,10.5vw,60px)}
+  .holiday-head p{margin:16px auto 0}
+  .patreon-gift a{width:100%}
+}
 .shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
 .shop a{display:block;color:inherit;text-decoration:none}
 .shop img{border-radius:10px;aspect-ratio:2/1;object-fit:cover}
@@ -210,38 +198,19 @@ footer,.label{font-size:10px}
 <figcaption><span>Camera Shake &amp; FPS Controller</span></figcaption></figure>
 </section>
 
-<div class="sale" id="christmas" role="region" aria-label="Lazy 3D Christmas gift">
+<a class="sale" id="christmas" href="#sale" aria-label="Lazy3D Christmas Sale — 60% OFF all add-ons. View the offers">
+  <span class="sale-art sale-tree"><img src="media/Tree-Gifts-web-1000.webp" width="1000" height="1105" alt=""></span>
   <i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
   <i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
-  <button type="button" class="unwrap" hidden>
-    <span class="invitation"><strong>A present <br><em>for you.</em></strong>
-      <span class="sale-link">Open your gift <span aria-hidden="true">→</span></span>
+  <span class="sale-copy">
+    <span class="sale-title">Lazy3D Christmas Sale</span>
+    <strong>60% OFF</strong>
+    <span class="sale-link">Shop all add-ons
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v15M3 10l7 7 7-7"/></svg>
     </span>
-  </button>
-  <div class="gift-stage" aria-hidden="true">
-    <div class="gift-body">
-      <img class="gift-base" src="media/gift-open.webp" alt="">
-      <div class="surprise">
-        <img class="sale-tree" src="media/Tree-Gifts-web-1000.webp" alt="">
-        <img class="sale-stocking" src="media/Stocking-web-1000.webp" alt="">
-      </div>
-      <img class="gift-lid" src="media/gift-lid.webp" alt="">
-      <img class="gift-whole" src="media/gift-closed.webp" alt="">
-    </div>
-  </div>
-  <div class="offer offer-left">
-    <small>Lazy 3D Christmas Sale</small><strong>60% off</strong>
-    <a class="sale-link" href="#sale">Shop all add-ons <span aria-hidden="true">↓</span></a>
-  </div>
-  <div class="offer offer-right">
-    <small>Your Christmas gift</small><strong>Free add-on</strong>
-    <!-- FREE_ADDON_URL: replace #controller below with the product URL. -->
-    <a class="sale-link" href="#controller">Physical Camera <span aria-hidden="true">↓</span></a>
-  </div>
-  <button class="again" type="button" hidden aria-label="Replay gift animation" title="Replay gift animation">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg>
-  </button>
-</div>
+  </span>
+  <span class="sale-art sale-stocking"><img src="media/Stocking-web-1000.webp" width="1000" height="1255" alt=""></span>
+</a>
 <section id="controller" class="dark">
 <span class="label">Enhanced FPS Controller</span>
 <div class="intro"><h2>Walk the set.</h2><p>Select your camera, enable <b>Physical Camera</b> and open <b>FPS Controller</b>. Choose <b>Enhanced</b>, click <b>Move</b> and you’re in. Walk with WASD and look around with the mouse.</p></div>
@@ -296,7 +265,23 @@ footer,.label{font-size:10px}
 <p>Changed your mind about the angle? With the preset still applied, open <b>FPS Controller</b>, choose <b>Simple</b> and click <b>Move</b>. Press <b>V</b> to switch between walking and flying. Reframe the shot right in the viewport and leave the camera constraints in place.</p></div>
 </section>
 <section id="sale">
-<div class="intro"><h2>Christmas Sale<br>60% off</h2><p>Thanks for supporting Lazy 3D this year. Physical Camera is yours for free. If you’re looking for something to use on your next shot, here are nine of my most popular Blender add-ons.</p></div>
+<header class="holiday-head">
+  <div>
+    <h2>Christmas Sale <strong>60% OFF</strong></h2>
+    <p>Thank you for supporting Lazy3D this year. I made Physical Camera as a Christmas gift for you. I hope you have fun filming your next Blender scene!</p>
+  </div>
+  <div class="holiday-tree sale-tree" aria-hidden="true">
+    <img src="media/Tree-Gifts-web-1000.webp" width="1000" height="1105" loading="lazy" alt="">
+  </div>
+</header>
+<aside class="patreon-gift" aria-labelledby="premium-title">
+  <div>
+    <h3 id="premium-title">One free month of Premium on Patreon</h3>
+    <p>Get access to over 40 free downloads, including Blender scenes, 3D models and other assets you can use in your projects.</p>
+    <p><strong>No credit card required.</strong> You won’t be charged for the gift, and it won’t turn into a paid membership unless you choose to subscribe.</p>
+  </div>
+  <a href="https://www.patreon.com/Lazy3d/redeem/3F4C0" target="_blank" rel="noopener noreferrer">Claim your free month <span aria-hidden="true">↗</span></a>
+</aside>
 <div class="shop">
 <a href="https://superhivemarket.com/products/project-damage--procedural-destruction-toolkit" target="_blank" rel="noopener noreferrer">
 <img loading="lazy" decoding="async" alt="" src="covers/project-damage.jpg">
@@ -330,45 +315,64 @@ footer,.label{font-size:10px}
 </main>
 <script>
 (() => {
-  const panel = document.getElementById('christmas');
-  const open = panel.querySelector('.unwrap');
-  const replay = panel.querySelector('.again');
-  const offers = panel.querySelectorAll('.offer');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
-  let unavailable = false;
-  function showOffers(focus) {
-    clearTimeout(timer);
-    panel.classList.remove('waiting', 'playing');
-    open.hidden = true;
-    replay.hidden = reduced.matches || unavailable;
-    offers.forEach(offer => offer.inert = false);
-    if (focus) panel.querySelector('.offer-left a').focus({preventScroll:true});
+  const title = document.querySelector('.sale-title');
+  const discount = document.querySelector('.sale-copy strong');
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx || !('letterSpacing' in ctx)) return;
+  function baseline(el) {
+    const marker = document.createElement('span');
+    marker.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.appendChild(marker);
+    return marker;
   }
-  function play(event) {
-    if (panel.classList.contains('playing')) return;
-    if (reduced.matches) return showOffers(event.detail === 0);
-    replay.hidden = true;
-    open.hidden = false;
-    open.disabled = true;
-    offers.forEach(offer => offer.inert = true);
-    panel.classList.remove('waiting');
-    panel.classList.add('playing');
-    timer = setTimeout(() => showOffers(event.detail === 0 && document.activeElement === document.body), 1850);
+  const titleMark=baseline(title), discountMark=baseline(discount);
+  function ink(el) {
+    const css = getComputedStyle(el);
+    ctx.font = css.fontWeight+' '+css.fontSize+' '+css.fontFamily;
+    ctx.letterSpacing = css.letterSpacing;
+    const m = ctx.measureText(el.textContent.toUpperCase());
+    const width = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+    const center = (m.actualBoundingBoxRight-m.actualBoundingBoxLeft-m.width-parseFloat(css.paddingRight))/2;
+    return {width,center,ascent:m.actualBoundingBoxAscent,descent:m.actualBoundingBoxDescent};
   }
-  open.addEventListener('click',play);
-  replay.addEventListener('click',play);
-  reduced.addEventListener('change',() => showOffers(false));
-  const images = [...panel.querySelectorAll('img')];
-  panel.classList.add('waiting');
-  open.hidden = false;
-  images.forEach(img => {
-    const fail = () => { unavailable = true; img.hidden = true; showOffers(false); };
-    if (img.complete && !img.naturalWidth) fail();
-    else img.addEventListener('error',fail,{once:true});
-  });
+  function fit() {
+    const a=ink(title), b=ink(discount);
+    if (!(a.width>0 && b.width>0)) return;
+    const scale=b.width/a.width;
+    title.style.transform='translateX('+(b.center-scale*a.center)+'px) scale('+scale+')';
+    const bottom=titleMark.getBoundingClientRect().top+scale*a.descent;
+    const top=discountMark.getBoundingClientRect().top-b.ascent;
+    const gap=3;
+    title.style.transform='translate('+(b.center-scale*a.center)+'px,'+(top-bottom-gap)+'px) scale('+scale+')';
+  }
+  fit();
+  document.fonts.ready.then(fit);
+  const observer = new ResizeObserver(fit);
+  observer.observe(discount);
+  observer.observe(title);
 })();
-
+</script>
+<script>
+// Sample smooth, periodic motion on threes at a nominal 60 fps.
+(() => {
+  const style = document.createElement('style');
+  function drift(name, seconds, phase, amplitude) {
+    const count = seconds * 20;
+    const frames = [];
+    for (let i=0; i<=count; i++) {
+      const t = 2*Math.PI*i/count;
+      const x = amplitude*(3.3*Math.sin(2*t+phase)+1.2*Math.sin(3*t+0.6));
+      const y = amplitude*(3.7*Math.sin(3*t+phase)+1.25*Math.cos(2*t-0.8)+0.55*Math.sin(5*t));
+      const angle = amplitude*(2.45*Math.sin(2*t+phase-1.2)+1.05*Math.cos(3*t+phase));
+      frames.push(`${100*i/count}%{transform:translate(${x.toFixed(3)}%,${y.toFixed(3)}%) rotate(${angle.toFixed(3)}deg) scale(.91)}`);
+    }
+    return '@keyframes '+name+'{'+frames.join('')+'}';
+  }
+  style.textContent=drift('treeDrift',12,0.2,0.87)+drift('sockDrift',11,2.1,1.08);
+  document.head.appendChild(style);
+})();
+</script>
+<script>
 // Add hero, motion, pad or bake here when their GIFs are ready.
 const ready = ['stride', 'zoom', 'focus', 'run', 'low', 'GIMBAL', 'NATURAL', 'HANDHELD', 'ACTION', 'PRECISION', 'neutral', 'shoulder', 'road'];
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
