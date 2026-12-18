@@ -76,6 +76,25 @@ footer,.label{font-size:10px}
 .shop small{display:block;font-size:.81em;line-height:1.4;color:#464646}
 @media(max-width:760px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.shop{grid-template-columns:1fr}.sale{font-size:15px}.sale strong{font-size:16px}}
+
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}
+.demos figure:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
+.demos figcaption{font:bold 1.15em Arial;text-transform:none;letter-spacing:-.03em}
+.demos p{margin-top:5px;font-size:.88em}
+.demos img,.trio img,#focus img{aspect-ratio:16/9;object-fit:cover}
+.after{margin-top:36px;border-top:1px solid #777;padding-top:24px}
+.after p{max-width:65ch}
+#styles .demos{grid-template-columns:repeat(6,1fr)}
+#styles figure{grid-column:span 2}
+#styles figure:nth-child(4){grid-column:2/4}
+#styles figure:last-child{grid-column:4/6;width:100%}
+#record{padding-block:36px}
+#record h2{font-size:clamp(34px,5vw,58px)}
+#record p{font-size:.92em}
+@media(max-width:680px){
+.demos,#styles .demos{grid-template-columns:1fr}
+#styles .demos figure{grid-column:auto}
+}
 </style>
 </head>
 <body>
@@ -88,29 +107,59 @@ footer,.label{font-size:10px}
 <figure><div class="frame hero"><img src="media/hero.png" data-gif="hero" alt="View through a row of sunlit orange arches in Blender"></div>
 <figcaption><span>Camera Shake &amp; FPS Controller</span></figcaption></figure>
 </section>
+
+<section id="controller" class="dark">
+<span class="label">Enhanced FPS Controller</span>
+<div class="intro"><h2>Walk the set.</h2><p>Select your camera, enable <b>Physical Camera</b> and open <b>FPS Controller</b>. Choose <b>Enhanced</b>, click <b>Move</b> and you’re in. Walk with WASD and look around with the mouse.</p></div>
+<div class="demos">
+<figure><div class="frame"><img loading="lazy" src="media/stride.jpg" data-gif="stride" alt="The scene is your floor."></div><figcaption>The scene is your floor.</figcaption><p>Walk up stairs or follow a corridor. Enhanced uses the visible geometry in your scene for collisions, so you can leave the walls and floors just as you built them.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/zoom.jpg" data-gif="zoom" alt="Get closer without taking a step."></div><figcaption>Get closer without taking a step.</figcaption><p>Scroll to zoom. Hold the right mouse button for a close-up and use the wheel to fine-tune it. Release to go back to your original framing.</p></figure>
+
+</div></section>
+<section class="split" id="focus">
+<div><span class="label">Quick Focus</span><h2>Follow<br>the eye.</h2>
+<p>Centre a subject and tap <b>F</b>. The first tap turns on depth of field and brings that spot into focus. Aim at something else and tap again to shift focus smoothly.</p>
+<p>The change takes seven frames by default. Adjust <b>Focus Smoothness</b> to set the timing, or hold <b>F</b> and scroll to change the blur.</p></div>
+<div class="frame"><img loading="lazy" src="media/focus.jpg" data-gif="focus" alt="Focus shifts from the distant arches to the sculpture in front of the camera"></div>
+</section>
+<section id="movement" class="dark">
+<span class="label">Procedural animation</span>
+<div class="intro"><h2>Break into<br>a run.</h2><p>Hold <b>Shift</b> halfway through a walk. Your stride changes, the camera picks up the rhythm, and the frame settles as you slow down. It all happens as you move.</p></div>
+<div class="demos">
+<figure><div class="frame"><img loading="lazy" src="media/run.jpg" data-gif="run" alt="Sprint, jump, land."></div><figcaption>Sprint, jump, land.</figcaption><p>Press Space to jump. Want to keep the same framing as you run? Set Zoom Out While Running to zero.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/low.jpg" data-gif="low" alt="Get down to floor level."></div><figcaption>Get down to floor level.</figcaption><p>Tap C to crouch or press Z to go prone. Crawl under a beam, then stand up on the other side.</p></figure>
+
+</div><div class="after"><h3>Around the corner</h3><p>Hold <b>Q</b> or <b>E</b> to lean out from behind a wall. Heading into a dark room? Tap <b>G</b> to turn on the flashlight and tap again to switch it off.</p></div>
+</section>
+<section id="styles"><span class="label">Motion presets</span>
+<div class="intro"><h2>Five ways<br>to walk.</h2><p>Same corridor, four seconds, straight ahead. Watch the floor and the edges of the columns. Click <b>Pick Motion Preset</b> in Blender to try the one that suits your shot.</p></div>
+<div class="demos">
+<figure><div class="frame"><img loading="lazy" src="media/GIMBAL.jpg" data-gif="GIMBAL" alt="Gimbal"></div><figcaption>Gimbal</figcaption><p>Glide past the columns with barely a bounce.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/NATURAL.jpg" data-gif="NATURAL" alt="Natural"></div><figcaption>Natural</figcaption><p>A relaxed pace with a little movement at each step.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/HANDHELD.jpg" data-gif="HANDHELD" alt="Handheld"></div><figcaption>Handheld</figcaption><p>Feel the sway of the operator’s shoulders.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/ACTION.jpg" data-gif="ACTION" alt="Action"></div><figcaption>Action</figcaption><p>A faster pace and a much more pronounced step.</p></figure>
+<figure><div class="frame"><img loading="lazy" src="media/PRECISION.jpg" data-gif="PRECISION" alt="Precision"></div><figcaption>Precision</figcaption><p>Move slowly into position with camera shake turned off.</p></figure>
+</div></section>
+<section class="dark split" id="gamepad">
+<div><span class="label">Mouse &amp; keyboard · Xbox · PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Prefer a gamepad? Pick it up mid-shot. The hints switch as soon as you use the sticks or buttons.</p><p>Steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
+<div class="frame"><img loading="lazy" src="media/pad.png" data-gif="pad" alt="Gamepad controls in the Blender viewport" style="aspect-ratio:960/464"></div>
+</section>
+
+<section class="split" id="record">
+<div><span class="label">Bake to keyframes</span><h2>Keep the<br>good take.</h2>
+<p>Press <b>T</b> to rehearse with the timeline. Tap <b>B</b> to start and stop recording from the first or current frame.</p>
+<p><b>Enter</b> keeps editable keyframes on the selected camera. <b>Esc</b> brings back the original shot.</p></div>
+<div class="frame"><img loading="lazy" src="media/bake.png" data-gif="bake" alt="Play and Bake in the Blender viewport"></div>
+</section>
 <section class="dark" id="motion">
-<div class="intro"><h2>How steady<br>is your hand?</h2><p>Try a little shoulder movement on a close-up. For a chase, let the camera bounce with each step. Drag Influence down to zero to see your original shot again.</p></div>
+<span class="label">Camera Motion</span><div class="intro"><h2>Already have<br>a camera move?</h2><p>Keep your keyframes. Open <b>Browse and Apply Preset</b> and pick one of 89 presets to layer procedural motion over your animation. Adjust <b>Influence</b> to taste. At zero you’re back to the original move.</p></div>
 <div class="frame"><img loading="lazy" src="media/motion.png" data-gif="motion" alt="Animated preset browser in Blender"></div>
 <div class="trio">
 <figure><div class="frame"><img loading="lazy" src="media/neutral.jpg" data-gif="neutral" alt="Original camera path"></div><figcaption>Neutral</figcaption><p>Your move, exactly as you keyed it.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/shoulder.jpg" data-gif="shoulder" alt="Shoulder camera example"></div><figcaption>Shoulder Camera</figcaption><p>Watch the edges of the frame drift as the operator shifts their weight.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/road.jpg" data-gif="road" alt="Bumpy road example"></div><figcaption>Bumpy Road</figcaption><p>Give a car shot the uneven rhythm of the road beneath it.</p></figure>
-</div></section>
-<section id="controller">
-<div class="intro"><h2>Take the<br>long way round.</h2><p>Press <b>Move</b> and use WASD and your mouse, or pick up a gamepad. Lean around a corner, crouch under a beam and zoom in as you approach your subject.</p></div>
-<div class="frame"><img loading="lazy" src="media/walk.png" data-gif="walk" alt="Five motion previews showing the same walk forward"></div>
-<div class="pair" style="margin-top:32px"><div><h3>Simple</h3><p>Walk through an interior, then switch to flight for a view from above.</p></div><div><h3>Enhanced</h3><p>Feel the camera settle as you stop. Pick Gimbal for a smooth walk or Handheld to bring out each footstep.</p></div></div>
-</section>
-<section class="dark split">
-<div><span class="label">Mouse &amp; keyboard · Xbox · PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Use WASD to move and the mouse to look around. Press T to play and B to record.</p><p>On a gamepad, steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
-<div class="frame"><img loading="lazy" src="media/pad.png" data-gif="pad" alt="Gamepad controls in the Blender viewport" style="aspect-ratio:960/464"></div>
-</section>
-<section>
-<div class="intro"><h2>Keep the<br>good take.</h2><p>Time your move to a character’s entrance or follow a car as it turns the corner. The recording goes straight onto the selected camera as editable Blender keyframes.</p></div>
-<div class="frame"><img loading="lazy" src="media/bake.png" data-gif="bake" alt="Camera view with Play and Bake controls"></div>
-<div class="steps"><p><b>Play</b><span>Rehearse while the scene runs. Find the right moment to move.</span></p>
-<p><b>Bake</b><span>Record from the start of the timeline or the current frame. Press B again to stop.</span></p>
-<p><b>Apply</b><span>Press Enter to keep the take. Want another go? Esc restores the camera and its original animation.</span></p></div>
+</div><div class="after"><h3>Still free to fly or walk.</h3>
+<p>Changed your mind about the angle? With the preset still applied, open <b>FPS Controller</b>, choose <b>Simple</b> and click <b>Move</b>. Press <b>V</b> to switch between walking and flying. Reframe the shot right in the viewport and leave the camera constraints in place.</p></div>
 </section>
 <section id="sale">
 <div class="intro"><h2>Christmas Sale<br>60% off</h2><p>Thanks for supporting Lazy 3D this year. Physical Camera is yours for free. If you’re looking for something to use on your next shot, here are nine of my most popular Blender add-ons.</p></div>
@@ -146,8 +195,8 @@ footer,.label{font-size:10px}
 <footer><span>Physical Camera by Lazy3D</span><a href="#top">Back to top ↑</a></footer>
 </main>
 <script>
-// Add the names of finished GIFs here, e.g. ['hero', 'walk'].
-const ready = [];
+// Add hero, motion, pad or bake here when their GIFs are ready.
+const ready = ['stride', 'zoom', 'focus', 'run', 'low', 'GIMBAL', 'NATURAL', 'HANDHELD', 'ACTION', 'PRECISION', 'neutral', 'shoulder', 'road'];
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const image of document.querySelectorAll('[data-gif]')) {
     if (!ready.includes(image.dataset.gif)) continue;
