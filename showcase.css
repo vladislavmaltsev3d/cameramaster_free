@@ -4,7 +4,7 @@ body { background:#f6f6f5; }
 .mast .wordmark {display:inline-flex;align-items:center;gap:9px;font-size:23px;letter-spacing:-.05em;font-weight:700}
 .wordmark svg {width:27px;height:27px}
 .mast nav {display:flex;gap:clamp(16px,2.4vw,36px);font-size:15px;letter-spacing:-.015em}
-.mast nav a:hover,.open-gif:hover {text-decoration:underline}
+.mast nav a:hover {text-decoration:underline}
 .mast nav a:focus-visible, .mast .wordmark:focus-visible {outline:2px solid currentColor;outline-offset:4px}
 #lead {padding-top:clamp(28px,3.8vw,52px)}
 #lead .intro {align-items:center;margin-bottom:clamp(24px,3.5vw,43px)}
@@ -23,20 +23,7 @@ body { background:#f6f6f5; }
 .clip canvas{opacity:0}
 .clip .painted canvas{opacity:1}
 .clip .painted img{visibility:hidden}
-.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,#0005,transparent 58px);z-index:1}
-.stage button,.open-gif,.stamp{color:white;border:0;border-radius:18px;font:600 13px/1.1 Arial,Helvetica,sans-serif;letter-spacing:.002em;background:#141517c9;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;gap:7px;position:absolute;bottom:15px;z-index:3}
-.stage button{left:15px;cursor:pointer}
-.stage button svg {width:12px;height:12px;fill:currentColor}
-.stage button:hover,.open-gif:hover{background:#121314}
-.open-gif {right:15px;font-weight:500;text-decoration:none}
-.open-gif svg{width:12px;height:12px}
-.stage button:focus-visible,.open-gif:focus-visible{outline:2px solid white;outline-offset:3px}
-.stage button .pause-icon,.playing .play-icon{display:none}
-.playing button .pause-icon{display:block}
-.loading .play-icon,.loading .pause-icon {display:none!important}
-.loading button:before{content:'';width:11px;height:11px;border:2px solid #fff6;border-top-color:white;border-radius:50%;animation:spin .85s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stage:not(.compare) .layer{cursor:pointer}
+.stamp{color:white;font:600 13px/1.1 Arial,Helvetica,sans-serif;letter-spacing:.002em;background:#141517c9;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;gap:7px;position:absolute;bottom:15px;z-index:3}
 .clip figcaption{font:600 clamp(18px,2vw,24px)/1.2 Arial,sans-serif;letter-spacing:-.035em;text-transform:none;padding-top:14px}
 .clip>p,.clip figcaption small{font-size:clamp(15px,1.42vw,18px);font-weight:400;line-height:1.42;letter-spacing:-.012em}
 .clip>p{margin-top:5px;color:#444}
@@ -52,13 +39,7 @@ body { background:#f6f6f5; }
 .stamp {top:15px;bottom:auto;left:15px;pointer-events:none;border-radius:6px;min-height:30px;font-weight:bold;transition:opacity .15s}
 .stamp.right{left:auto;right:15px}
 .compare input:active~.stamp {opacity:0}
-.compare .open-gif{padding:0 10px}
-.compare .sources{position:absolute;right:15px;bottom:15px;display:flex;gap:5px;z-index:3}
-.stage .sources a{position:static}
-.clipbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0 0;flex-wrap:wrap;font-size:14px;letter-spacing:-.01em}
-.clipbar span{display:inline-flex;gap:16px}
-.clipbar a{font-weight:bold;text-decoration:none}
-.clipbar a:hover{text-decoration:underline}
+.clipbar{padding-top:11px}
 #compare,.sequence{scroll-margin:20px}
 .sequence+.sequence{border-top:1px solid #555;margin-top:var(--g);padding-top:var(--g)}
 .sequence h3{margin-top:14px}
@@ -84,8 +65,7 @@ details .frame img{aspect-ratio:16/9;object-fit:cover}
 .old-demos figcaption{font:bold 15px/1.26 Arial;text-transform:none;letter-spacing:-.02em}
 @media(max-width:850px){
   #replays .demos{gap:15px}
-  .stage button,.open-gif,.stamp{font-size:12px;bottom:11px;min-height:32px}
-  .stage button{left:11px}.open-gif{right:11px}
+  .stamp{font-size:12px}
   .stamp{bottom:auto;top:11px;left:11px;min-height:26px;padding:0 10px}.stamp.right{right:11px}
   .mast .wordmark{font-size:21px}
 }
@@ -99,20 +79,16 @@ details .frame img{aspect-ratio:16/9;object-fit:cover}
   #motion .intro, #replays .demos{grid-template-columns:1fr}
   .clip .stage{border-radius:10px}
   .clipbar{font-size:13px;gap:7px}
-  .clipbar span{gap:12px}
   .stage .grip{height:36px;width:36px}
   .stage .grip svg{width:22px}
-  .stage button,.open-gif{padding-inline:11px}
-  .stage.wide button,.stage.wide .open-gif{bottom:6px;min-height:28px;padding:0 9px}
-  .stage.wide .open-gif{right:6px}.stage.wide button{left:6px}
   #replays .demos{gap:23px}
   .old-demos{grid-template-columns:1fr 1fr}
   #styles .demos{grid-template-columns:1fr 1fr;gap:20px 14px}
   #styles .demos figure:last-child{width:100%;grid-column:span 2}
   .demos p{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){.sale-art,.glint,.loading button:before{animation:none!important}}
-.clip figcaption.clipbar{display:flex;font:400 14px/1.35 Arial,sans-serif;letter-spacing:-.01em;align-items:center}
+@media(prefers-reduced-motion:reduce){.sale-art,.glint{animation:none!important}}
+.clip figcaption.clipbar{display:block;text-align:center;font:400 14px/1.35 Arial,sans-serif;letter-spacing:-.01em}
 #motion h3{margin-top:22px}
 #motion>p{max-width:67ch;font-size:.95em;color:#d4d4d4}
 #motion .break{margin:var(--g) 0;border-top:1px solid #494949}
@@ -127,7 +103,4 @@ details .frame img{aspect-ratio:16/9;object-fit:cover}
  .clip figcaption.clipbar {font-size:13px}
 }
 .stamp[hidden]{display:none}
-.stage.loading button,.stage.playing button{min-width:76px}
-.stage button span{white-space:nowrap}
 .clip .stage.compare .layer{pointer-events:none}
-.stage.playing .layer:not(:has(.native)) img{pointer-events:none}
