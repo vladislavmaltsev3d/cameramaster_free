@@ -187,15 +187,22 @@ footer,.label{font-size:10px}
 #styles .demos figure{grid-column:auto}
 }
 </style>
+<link rel="stylesheet" href="showcase.css">
+<script defer src="showcase.js"></script>
 </head>
 <body>
 <main id="top">
-<section>
+<header class="mast">
+<a href="#top" class="wordmark"><svg aria-hidden="true" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1.5" y="12" width="17" height="12" rx="2"/><circle cx="6" cy="6" r="4.25"/><circle cx="16" cy="6" r="4.25"/><path d="M18.5 16 26 12.5v11L18.5 20"/></svg>Camera Motion+</a>
+<nav aria-label="Demos"><a href="#controller">FPS Controller</a><a href="#focus">Focus</a><a href="#motion">Camera Motion</a><a href="#tracking">Tracking</a></nav>
+</header>
+<section id="lead">
 <div class="intro"><h1>Walk into<br>your shot.</h1>
-<div><p class="gift">My Christmas gift to you is Camera Motion+. It’s free.</p><p>Ever found a great camera move while just walking around your scene? Camera Motion+ lets you record it. You can also add camera shake to a shot you’ve already animated.</p>
-</div></div>
-<figure><div class="frame hero"><img src="media/hero.png" data-gif="hero" alt="View through a row of sunlit orange arches in Blender"></div>
-<figcaption><span>Camera Shake &amp; FPS Controller</span></figcaption></figure>
+<div><p class="gift">My Christmas gift to you is Camera Motion+. It’s free.</p><p>Walk through your Blender scene and record a take. Already animated your camera? Add a handheld feel or keep a moving subject in the frame.</p>
+<p class="byline">By Lazy3D for Blender 5.0.1 and later</p></div></div>
+<figure class="clip " id="clip-1">
+<div class="stage"><div class="layer" data-clip="media/01-walk-focus.gif"><img fetchpriority="high" width="832" height="468" src="media/01-walk-focus.webp" alt="Walking towards a sculpture and zooming in to focus on the sphere and cube"></div><button type="button" class="play" aria-label="Play Walking towards a sculpture and zooming in to focus on the sphere and cube"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/01-walk-focus.gif" aria-label="Open GIF · Walking towards a sculpture and zooming in to focus on the sphere and cube" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Walk, zoom and focus <small>Orbit · 7.2 s</small></figcaption></figure>
 </section>
 
 <a class="sale" id="christmas" href="#sale" aria-label="Lazy3D Christmas Sale — 60% OFF all add-ons. View the offers">
@@ -211,38 +218,64 @@ footer,.label{font-size:10px}
   </span>
   <span class="sale-art sale-stocking"><img src="media/Stocking-web-1000.webp" width="1000" height="1255" alt=""></span>
 </a>
+
 <section id="controller" class="dark">
 <span class="label">Enhanced FPS Controller</span>
-<div class="intro"><h2>Walk the set.</h2><p>Select your camera and open <b>FPS Controller</b> in <b>Camera Motion+</b>. Choose <b>Enhanced</b>, click <b>Move</b> and you’re in. Walk with WASD and look around with the mouse.</p></div>
-<div class="demos">
-<figure><div class="frame"><img loading="lazy" src="media/stride.jpg" data-gif="stride" alt="The scene is your floor."></div><figcaption>The scene is your floor.</figcaption><p>Walk up stairs or follow a corridor. Enhanced uses the visible geometry in your scene for collisions, so you can leave the walls and floors just as you built them.</p></figure>
-<figure><div class="frame"><img loading="lazy" src="media/zoom.jpg" data-gif="zoom" alt="Get closer without taking a step."></div><figcaption>Get closer without taking a step.</figcaption><p>Scroll to zoom. Hold the right mouse button for a close-up and use the wheel to fine-tune it. Release to go back to your original framing.</p></figure>
-
-</div></section>
+<div class="split"><div><h2>Walk the set.</h2><p>Select a camera, open <b>Camera Motion+</b> in Camera Data Properties and click <b>Enable Physical Camera</b>. Open <b>FPS Controller</b>, add it and choose <b>Enhanced</b>.</p>
+<p>Click <b>Move</b>. Walk with <b>WASD</b>, look around with the mouse and hold <b>Shift</b> to run. Hold the right mouse button and scroll to zoom.</p></div><figure class="clip " id="clip-2">
+<div class="stage"><div class="layer" data-clip="media/02-run.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/02-run.webp" alt="Sprinting through the arches of a viaduct beside a moving train"></div><button type="button" class="play" aria-label="Play Sprinting through the arches of a viaduct beside a moving train"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/02-run.gif" aria-label="Open GIF · Sprinting through the arches of a viaduct beside a moving train" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Sprint on the viaduct</figcaption></figure></div>
+<div class="demos" id="movement">
+<figure class="clip " id="clip-3">
+<div class="stage"><div class="layer" data-clip="media/03-parkour.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/03-parkour.webp" alt="Double jump over the barrier and walkway in Cargo Yard"></div><button type="button" class="play" aria-label="Play Double jump over the barrier and walkway in Cargo Yard"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/03-parkour.gif" aria-label="Open GIF · Double jump over the barrier and walkway in Cargo Yard" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Double jump</figcaption><p>Press <b>Space</b> to jump, then again in the air to clear the walkway.</p></figure>
+<figure class="clip " id="clip-4">
+<div class="stage"><div class="layer" data-clip="media/04-wall-jump.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/04-wall-jump.webp" alt="A jump off the side of a container and across the walkway"></div><button type="button" class="play" aria-label="Play A jump off the side of a container and across the walkway"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/04-wall-jump.gif" aria-label="Open GIF · A jump off the side of a container and across the walkway" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Wall jump</figcaption><p>Jump towards a wall and press <b>Space</b> as you reach it to push off.</p></figure>
+<figure class="clip " id="clip-5">
+<div class="stage"><div class="layer" data-clip="media/05-crouch.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/05-crouch.webp" alt="Crouching to move under an orange beam"></div><button type="button" class="play" aria-label="Play Crouching to move under an orange beam"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/05-crouch.gif" aria-label="Open GIF · Crouching to move under an orange beam" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Crouch</figcaption><p>Tap <b>C</b> to duck under a beam. Tap again to stand up.</p></figure>
+<figure class="clip " id="clip-6">
+<div class="stage"><div class="layer" data-clip="media/06-prone.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/06-prone.webp" alt="Crawling beneath the lowest opening"></div><button type="button" class="play" aria-label="Play Crawling beneath the lowest opening"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/06-prone.gif" aria-label="Open GIF · Crawling beneath the lowest opening" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Go prone</figcaption><p>Press <b>Z</b> to crawl through the lowest gap. Press it again once you’re clear.</p></figure>
+</div>
+<details><summary>More movement examples</summary><div class="old-demos"><figure><div class="frame"><img loading="lazy" src="media/stride.jpg" data-gif="stride" alt="Steps"></div><figcaption>Steps</figcaption></figure>
+<figure><div class="frame"><img loading="lazy" src="media/zoom.jpg" data-gif="zoom" alt="Zoom"></div><figcaption>Zoom</figcaption></figure>
+<figure><div class="frame"><img loading="lazy" src="media/run.jpg" data-gif="run" alt="Run"></div><figcaption>Run</figcaption></figure>
+<figure><div class="frame"><img loading="lazy" src="media/low.jpg" data-gif="low" alt="Get low"></div><figcaption>Get low</figcaption></figure>
+<figure><div class="frame"><img loading="lazy" src="media/focus.jpg" data-gif="focus" alt="Focus"></div><figcaption>Focus</figcaption></figure></div>
+<p class="after">Hold <b>Q</b> or <b>E</b> to lean around a corner. Press <b>G</b> to switch on the flashlight and hold it while scrolling to adjust the brightness.</p></details>
+</section>
 <section class="split" id="focus">
 <div><span class="label">Quick Focus</span><h2>Follow<br>the eye.</h2>
-<p>Centre a subject and tap <b>F</b>. The first tap turns on depth of field and brings that spot into focus. Aim at something else and tap again to shift focus smoothly.</p>
-<p>The change takes seven frames by default. Adjust <b>Focus Smoothness</b> to set the timing, or hold <b>F</b> and scroll to change the blur.</p></div>
-<div class="frame"><img loading="lazy" src="media/focus.jpg" data-gif="focus" alt="Focus shifts from the distant arches to the sculpture in front of the camera"></div>
+<p>Centre the sphere and tap <b>F</b>. Now aim at the ring and tap again. The camera shifts focus between the two points.</p>
+<p>The default transition takes seven frames. This shot uses twelve. Adjust <b>Focus Smoothness</b> for timing, or hold <b>F</b> and scroll to change the blur.</p></div>
+<figure class="clip " id="clip-7">
+<div class="stage"><div class="layer" data-clip="media/07-focus.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/07-focus.webp" alt="Focus moving from the sphere to the distant ring, then to the cube and back"></div><button type="button" class="play" aria-label="Play Focus moving from the sphere to the distant ring, then to the cube and back"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/07-focus.gif" aria-label="Open GIF · Focus moving from the sphere to the distant ring, then to the cube and back" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+</figure>
 </section>
-<section id="movement" class="dark">
-<span class="label">Procedural animation</span>
-<div class="intro"><h2>Break into<br>a run.</h2><p>Hold <b>Shift</b> halfway through a walk. Your stride changes, the camera picks up the rhythm, and the frame settles as you slow down. It all happens as you move.</p></div>
-<div class="demos">
-<figure><div class="frame"><img loading="lazy" src="media/run.jpg" data-gif="run" alt="Sprint, jump, land."></div><figcaption>Sprint, jump, land.</figcaption><p>Press Space to jump. Want to keep the same framing as you run? Set Zoom Out While Running to zero.</p></figure>
-<figure><div class="frame"><img loading="lazy" src="media/low.jpg" data-gif="low" alt="Get down to floor level."></div><figcaption>Get down to floor level.</figcaption><p>Tap C to crouch or press Z to go prone. Crawl under a beam, then stand up on the other side.</p></figure>
-
-</div><div class="after"><h3>Around the corner</h3><p>Hold <b>Q</b> or <b>E</b> to lean out from behind a wall. Heading into a dark room? Tap <b>G</b> to turn on the flashlight and tap again to switch it off.</p></div>
-</section>
-<section id="styles"><span class="label">Motion presets</span>
-<div class="intro"><h2>Five ways<br>to walk.</h2><p>Same corridor, four seconds, straight ahead. Watch the floor and the edges of the columns. Click <b>Pick Motion Preset</b> in Blender to try the one that suits your shot.</p></div>
-<div class="demos">
+<section id="styles">
+<span class="label">Enhanced motion presets</span>
+<div id="compare" class="intro"><h2>Same bridge.<br>Different stride.</h2><p>Both runs start together with the same controls. <b>Soft Step</b> keeps the camera steady. <b>Bodycam</b> moves faster and sways with every step. Choose either under <b>Pick Motion Preset</b>.</p></div>
+<figure class="clip sequence" id="clip-8">
+<div class="stage compare">
+<div class="layer" data-clip="media/08-soft-step.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/08-soft-step.webp" alt="A run with Soft Step"></div>
+<div class="layer" data-clip="media/09-bodycam.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/09-bodycam.webp" alt="A run with Bodycam"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare Soft Step with Bodycam" aria-valuetext="50% Soft Step, 50% Bodycam">
+<span class="divider" aria-hidden="true"><span class="grip"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
+<span class="stamp">Soft Step</span><span class="stamp right">Bodycam</span>
+<button type="button" class="play" aria-label="Play A run with Soft Step"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button>
+</div>
+<figcaption class="clipbar">Drag to compare<span><a target="_blank" rel="noopener" href="media/08-soft-step.gif" aria-label="Open GIF · A run with Soft Step">Soft Step ↗</a><a target="_blank" rel="noopener" href="media/09-bodycam.gif" aria-label="Open GIF · A run with Bodycam">Bodycam ↗</a></span></figcaption>
+</figure>
+<details><summary>Five more ways to walk</summary><div class="demos">
 <figure><div class="frame"><img loading="lazy" src="media/GIMBAL.jpg" data-gif="GIMBAL" alt="Gimbal"></div><figcaption>Gimbal</figcaption><p>Glide past the columns with barely a bounce.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/NATURAL.jpg" data-gif="NATURAL" alt="Natural"></div><figcaption>Natural</figcaption><p>A relaxed pace with a little movement at each step.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/HANDHELD.jpg" data-gif="HANDHELD" alt="Handheld"></div><figcaption>Handheld</figcaption><p>Feel the sway of the operator’s shoulders.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/ACTION.jpg" data-gif="ACTION" alt="Action"></div><figcaption>Action</figcaption><p>A faster pace and a much more pronounced step.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/PRECISION.jpg" data-gif="PRECISION" alt="Precision"></div><figcaption>Precision</figcaption><p>Move slowly into position with camera shake turned off.</p></figure>
-</div></section>
+</div></details>
+</section>
 <section class="dark split" id="gamepad">
 <div><span class="label">Mouse &amp; keyboard · Xbox · PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Prefer a gamepad? Pick it up mid-shot. The hints switch as soon as you use the sticks or buttons.</p><p>Steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
 <div class="frame"><img loading="lazy" src="media/pad.png" data-gif="pad" alt="Gamepad controls in the Blender viewport" style="aspect-ratio:960/464"></div>
@@ -254,16 +287,77 @@ footer,.label{font-size:10px}
 <p><b>Enter</b> keeps editable keyframes on the selected camera. <b>Esc</b> brings back the original shot.</p></div>
 <div class="frame"><img loading="lazy" src="media/bake.png" data-gif="bake" alt="Play and Bake in the Blender viewport"></div>
 </section>
+
 <section class="dark" id="motion">
-<span class="label">Camera Motion</span><div class="intro"><h2>Already have<br>a camera move?</h2><p>Keep your keyframes. Open <b>Browse and Apply Preset</b> and pick one of 89 presets to layer procedural motion over your animation. Adjust <b>Influence</b> to taste. At zero you’re back to the original move.</p></div>
+<span class="label">Camera Motion</span>
+<div class="intro"><h2>Add a little<br>camera shake.</h2><p>Start with your existing animation. Add <b>Camera Motion</b> to the camera, click <b>Browse and Apply Preset</b> and try one of 131 presets. Your original keyframes stay in place.</p></div>
+<figure class="clip sequence" id="clip-10">
+<div class="stage compare">
+<div class="layer" data-clip="media/10-orbit-clean.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/10-orbit-clean.webp" alt="The original smooth camera orbit"></div>
+<div class="layer" data-clip="media/11-orbit-shoulder.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/11-orbit-shoulder.webp" alt="The same orbit with Shoulder Camera"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare Original with Shoulder Camera" aria-valuetext="50% Original, 50% Shoulder Camera">
+<span class="divider" aria-hidden="true"><span class="grip"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
+<span class="stamp">Original</span><span class="stamp right">Shoulder Camera</span>
+<button type="button" class="play" aria-label="Play The original smooth camera orbit"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button>
+</div>
+<figcaption class="clipbar">Drag to compare<span><a target="_blank" rel="noopener" href="media/10-orbit-clean.gif" aria-label="Open GIF · The original smooth camera orbit">Original ↗</a><a target="_blank" rel="noopener" href="media/11-orbit-shoulder.gif" aria-label="Open GIF · The same orbit with Shoulder Camera">Shoulder Camera ↗</a></span></figcaption>
+</figure>
+<h3>Orbit around a subject</h3>
+<p>Watch the gap between the ring and the top of the frame. <b>Shoulder Camera</b> adds the small corrections you make when filming by hand.</p>
+<div class="break"></div>
+<figure class="clip sequence" id="clip-12">
+<div class="stage compare">
+<div class="layer" data-clip="media/12-yard-clean.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/12-yard-clean.webp" alt="Rising above the barrier without shake"></div>
+<div class="layer" data-clip="media/13-yard-shake.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/13-yard-shake.webp" alt="Rising above the barrier with Light Shake"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare Original with Light Shake" aria-valuetext="50% Original, 50% Light Shake">
+<span class="divider" aria-hidden="true"><span class="grip"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
+<span class="stamp">Original</span><span class="stamp right">Light Shake</span>
+<button type="button" class="play" aria-label="Play Rising above the barrier without shake"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button>
+</div>
+<figcaption class="clipbar">Drag to compare<span><a target="_blank" rel="noopener" href="media/12-yard-clean.gif" aria-label="Open GIF · Rising above the barrier without shake">Original ↗</a><a target="_blank" rel="noopener" href="media/13-yard-shake.gif" aria-label="Open GIF · Rising above the barrier with Light Shake">Light Shake ↗</a></span></figcaption>
+</figure>
+<h3>Rise above the barrier</h3>
+<p>Follow the edge of the crane as the camera rises. This shot uses <b>Light Shake</b> with <b>Influence</b> at 1.55. Set it to zero to see the original move.</p>
+<details><summary>Inside the preset browser</summary>
 <div class="frame"><img loading="lazy" src="media/motion.png" data-gif="motion" alt="Animated preset browser in Blender"></div>
 <div class="trio">
 <figure><div class="frame"><img loading="lazy" src="media/neutral.jpg" data-gif="neutral" alt="Original camera path"></div><figcaption>Neutral</figcaption><p>Your move, exactly as you keyed it.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/shoulder.jpg" data-gif="shoulder" alt="Shoulder camera example"></div><figcaption>Shoulder Camera</figcaption><p>Watch the edges of the frame drift as the operator shifts their weight.</p></figure>
 <figure><div class="frame"><img loading="lazy" src="media/road.jpg" data-gif="road" alt="Bumpy road example"></div><figcaption>Bumpy Road</figcaption><p>Give a car shot the uneven rhythm of the road beneath it.</p></figure>
-</div><div class="after"><h3>Still free to fly or walk.</h3>
-<p>Changed your mind about the angle? With the preset still applied, open <b>FPS Controller</b>, choose <b>Simple</b> and click <b>Move</b>. Press <b>V</b> to switch between walking and flying. Reframe the shot right in the viewport and leave the camera constraints in place.</p></div>
+</div>
+<div class="after"><h3>Reframe a shot</h3><p>Choose <b>Walk</b> or <b>Fly</b> in Camera Motion. Line up your shot and press <b>I</b> or left-click to insert a keyframe.</p></div></details>
 </section>
+<section id="tracking">
+<span class="label">Target Tracking</span>
+<div class="intro"><h2>Stay with<br>the train.</h2><p>In the preset browser choose <b>Target</b>, then <b>Locked Subject</b>. Pick a moving object with the eyedropper and click <b>Apply</b>. Here the camera keeps the cab in the centre as the train passes.</p></div>
+<figure class="clip sequence" id="clip-14">
+<div class="stage compare">
+<div class="layer" data-clip="media/14-train-clean.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/14-train-clean.webp" alt="The train leaves the frame without tracking"></div>
+<div class="layer" data-clip="media/15-train-tracking.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/15-train-tracking.webp" alt="The camera keeps the train cab centred"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare Original with Locked Subject" aria-valuetext="50% Original, 50% Locked Subject">
+<span class="divider" aria-hidden="true"><span class="grip"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
+<span class="stamp">Original</span><span class="stamp right">Locked Subject</span>
+<button type="button" class="play" aria-label="Play The train leaves the frame without tracking"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button>
+</div>
+<figcaption class="clipbar">Drag to compare<span><a target="_blank" rel="noopener" href="media/14-train-clean.gif" aria-label="Open GIF · The train leaves the frame without tracking">Original ↗</a><a target="_blank" rel="noopener" href="media/15-train-tracking.gif" aria-label="Open GIF · The camera keeps the train cab centred">Locked Subject ↗</a></span></figcaption>
+</figure>
+</section>
+<section id="replays">
+<div class="intro"><h2>Full takes.</h2><p>Watch both runs side by side, or replay a shot from start to finish before and after the effect. Each comparison is a single GIF.</p></div>
+<figure class="clip reel" id="clip-16">
+<div class="stage wide"><div class="layer" data-clip="media/16-running-presets.gif"><img loading="lazy" decoding="async" width="1280" height="360" src="media/16-running-presets.webp" alt="Soft Step and Bodycam playing side by side"></div><button type="button" class="play" aria-label="Play Soft Step and Bodycam playing side by side"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/16-running-presets.gif" aria-label="Open GIF · Soft Step and Bodycam playing side by side" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Soft Step and Bodycam</figcaption></figure>
+<div class="demos">
+<figure class="clip " id="clip-17">
+<div class="stage"><div class="layer" data-clip="media/17-orbit-before-after.gif"><img loading="lazy" decoding="async" width="640" height="360" src="media/17-orbit-before-after.webp" alt="Orbit with and without Shoulder Camera"></div><button type="button" class="play" aria-label="Play Orbit with and without Shoulder Camera"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/17-orbit-before-after.gif" aria-label="Open GIF · Orbit with and without Shoulder Camera" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Shoulder Camera</figcaption></figure>
+<figure class="clip " id="clip-18">
+<div class="stage"><div class="layer" data-clip="media/18-yard-before-after.gif"><img loading="lazy" decoding="async" width="672" height="378" src="media/18-yard-before-after.webp" alt="Crane shot with and without Light Shake"></div><button type="button" class="play" aria-label="Play Crane shot with and without Light Shake"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/18-yard-before-after.gif" aria-label="Open GIF · Crane shot with and without Light Shake" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Light Shake</figcaption></figure>
+<figure class="clip " id="clip-19">
+<div class="stage"><div class="layer" data-clip="media/19-tracking-before-after.gif"><img loading="lazy" decoding="async" width="800" height="450" src="media/19-tracking-before-after.webp" alt="Train before and after applying Locked Subject"></div><button type="button" class="play" aria-label="Play Train before and after applying Locked Subject"><svg viewBox="0 0 12 12" aria-hidden="true" class="play-icon"><path d="M1 0 12 6 1 12Z"/></svg><svg viewBox="0 0 12 12" aria-hidden="true" class="pause-icon"><path d="M1 0h3v12H1zM8 0h3v12H8z"/></svg><span>Play</span></button><a class="open-gif" href="media/19-tracking-before-after.gif" aria-label="Open GIF · Train before and after applying Locked Subject" target="_blank" rel="noopener">Open GIF <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+<figcaption>Locked Subject</figcaption></figure>
+</div></section>
 <section id="sale">
 <header class="holiday-head">
   <div>
@@ -372,16 +466,5 @@ footer,.label{font-size:10px}
   document.head.appendChild(style);
 })();
 </script>
-<script>
-// Add hero, motion, pad or bake here when their GIFs are ready.
-const ready = ['stride', 'zoom', 'focus', 'run', 'low', 'GIMBAL', 'NATURAL', 'HANDHELD', 'ACTION', 'PRECISION', 'neutral', 'shoulder', 'road'];
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  for (const image of document.querySelectorAll('[data-gif]')) {
-    if (!ready.includes(image.dataset.gif)) continue;
-    const poster=image.src;
-    image.onerror=()=>{image.onerror=null;image.src=poster};
-    image.src='media/'+image.dataset.gif+'.gif';
-  }
-}
-</script>
+
 </body></html>
