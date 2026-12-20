@@ -187,17 +187,13 @@ footer,.label{font-size:10px}
 </head>
 <body>
 <main id="top">
-<header class="mast">
-<a href="#top" class="wordmark"><svg aria-hidden="true" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1.5" y="12" width="17" height="12" rx="2"/><circle cx="6" cy="6" r="4.25"/><circle cx="16" cy="6" r="4.25"/><path d="M18.5 16 26 12.5v11L18.5 20"/></svg>Camera Motion+</a>
-<nav aria-label="Demos"><a href="#controller">FPS Controller</a><a href="#focus">Focus</a><a href="#motion">Camera Motion</a><a href="#tracking">Tracking</a></nav>
-</header>
 <section id="lead">
 <div class="intro"><h1>Walk into<br>your shot.</h1>
 <div><p class="gift">My Christmas gift to you is Camera Motion+. It’s free.</p><p>Walk through your Blender scene and record a take. Already animated your camera? Add a handheld feel or keep a moving subject in the frame.</p>
 <p class="byline">By Lazy3D for Blender 5.0.1 and later</p></div></div>
 <figure class="clip " id="clip-1">
 <div class="stage"><div class="layer" data-clip="media/01-walk-focus.gif?v=79f9b827"><img fetchpriority="high" width="832" height="468" src="media/01-walk-focus.webp" alt="Walking towards a sculpture and zooming in to focus on the sphere and cube"></div></div>
-<figcaption>Walk, zoom and focus <small>Orbit · 7.2 s</small></figcaption></figure>
+</figure>
 </section>
 
 <a class="sale" id="christmas" href="#sale" aria-label="Lazy3D Christmas Sale — 60% OFF all add-ons. View the offers">
@@ -219,7 +215,7 @@ footer,.label{font-size:10px}
 <div class="split"><div><h2>Walk the set.</h2><p>Select a camera, open <b>Camera Motion+</b> in Camera Data Properties and click <b>Enable Physical Camera</b>. Open <b>FPS Controller</b>, add it and choose <b>Enhanced</b>.</p>
 <p>Click <b>Move</b>. Walk with <b>WASD</b>, look around with the mouse and hold <b>Shift</b> to run. Hold the right mouse button and scroll to zoom.</p></div><figure class="clip " id="clip-2">
 <div class="stage"><div class="layer" data-clip="media/02-run.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/02-run.webp" alt="Sprinting through the arches of a viaduct beside a moving train"></div></div>
-<figcaption>Sprint on the viaduct</figcaption></figure></div>
+</figure></div>
 <div class="demos" id="movement">
 <figure class="clip " id="clip-3">
 <div class="stage"><div class="layer" data-clip="media/03-parkour.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/03-parkour.webp" alt="Double jump over the barrier and walkway in Cargo Yard"></div></div>
@@ -236,7 +232,7 @@ footer,.label{font-size:10px}
 </div>
 </section>
 <section class="split" id="focus">
-<div><span class="label">Quick Focus</span><h2>Follow<br>the eye.</h2>
+<div><h2>Follow<br>the eye.</h2>
 <p>Aim at Suzanne’s eye and tap <b>F</b>. Aim at the opening behind her and tap <b>F</b> again. Watch the orange beam come into focus as her face softens.</p>
 <p>Use <b>Focus Smoothness</b> to set how long the shift takes. The default is seven frames. Hold <b>F</b> and scroll to adjust the blur.</p></div>
 <figure class="clip " id="clip-7">
@@ -244,8 +240,7 @@ footer,.label{font-size:10px}
 </figure>
 </section>
 <section id="styles">
-<span class="label">Enhanced motion presets</span>
-<div id="compare" class="intro"><h2>Same bridge.<br>Different stride.</h2><p>Both runs start together with the same controls. <b>Soft Step</b> keeps the camera steady. <b>Bodycam</b> moves faster and sways with every step. Choose either under <b>Pick Motion Preset</b>.</p></div>
+<div id="compare" class="intro"><h2>Enhanced motion presets</h2><p>Both runs start together with the same controls. <b>Soft Step</b> keeps the camera steady. <b>Bodycam</b> moves faster and sways with every step. Choose either under <b>Pick Motion Preset</b>.</p></div>
 <figure class="clip sequence" id="clip-8">
 <div class="stage compare">
 <div class="layer" data-clip="media/08-soft-step.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/08-soft-step.webp" alt="A run with Soft Step"></div>
@@ -286,14 +281,13 @@ footer,.label{font-size:10px}
 </section>
 
 <section class="split" id="record">
-<div><span class="label">Bake to keyframes</span><h2>Keep the<br>good take.</h2>
+<div><h2>Bake to keyframes</h2>
 <p>Press <b>T</b> to rehearse with the timeline. Tap <b>B</b> to start and stop recording from the first or current frame.</p>
 <p><b>Enter</b> keeps editable keyframes on the selected camera. <b>Esc</b> brings back the original shot.</p></div>
 <figure class="clip" id="clip-bake"><div class="stage"><div class="layer" data-clip="media/record-take.gif?v=b625bf2a"><img loading="lazy" decoding="async" width="768" height="432" src="media/record-take.webp?v=e5d0f31d" alt="Keyframes appear as the camera moves through the arches. Blender then plays back the recorded take."></div></div></figure>
 </section>
 
 <section class="dark" id="motion">
-<span class="label">Camera Motion</span>
 <div class="intro"><h2>Add a little<br>camera shake.</h2><p>Start with your existing animation. Add <b>Camera Motion</b> to the camera, click <b>Browse and Apply Preset</b> and try one of 131 presets. Your original keyframes stay in place.</p></div>
 <figure class="clip sequence" id="clip-10">
 <div class="stage compare">
@@ -332,8 +326,7 @@ footer,.label{font-size:10px}
 <div class="after"><h3>Reframe a shot</h3><p>Choose <b>Walk</b> or <b>Fly</b> in Camera Motion. Line up your shot and press <b>I</b> or left-click to insert a keyframe.</p></div></details>
 </section>
 <section id="tracking">
-<span class="label">Target Tracking</span>
-<div class="intro"><h2>Stay with<br>the train.</h2><p>In the preset browser choose <b>Target</b>, then <b>Locked Subject</b>. Pick a moving object with the eyedropper and click <b>Apply</b>. Here the camera keeps the cab in the centre as the train passes.</p></div>
+<div class="intro"><h2>Easy Target Tracking</h2><p>In the preset browser choose <b>Target</b>, then <b>Locked Subject</b>. Pick a moving object with the eyedropper and click <b>Apply</b>. Here the camera keeps the cab in the centre as the train passes.</p></div>
 <figure class="clip sequence" id="clip-14">
 <div class="stage compare">
 <div class="layer" data-clip="media/14-train-clean.gif"><img loading="lazy" decoding="async" width="960" height="540" src="media/14-train-clean.webp" alt="The train leaves the frame without tracking"></div>
