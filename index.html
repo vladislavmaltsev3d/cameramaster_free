@@ -289,7 +289,7 @@ footer,.label{font-size:10px}
 <div><span class="label">Bake to keyframes</span><h2>Keep the<br>good take.</h2>
 <p>Press <b>T</b> to rehearse with the timeline. Tap <b>B</b> to start and stop recording from the first or current frame.</p>
 <p><b>Enter</b> keeps editable keyframes on the selected camera. <b>Esc</b> brings back the original shot.</p></div>
-<div class="frame"><img loading="lazy" src="media/bake.png" data-gif="bake" alt="Play and Bake in the Blender viewport"></div>
+<figure class="clip" id="clip-bake"><div class="stage"><div class="layer" data-clip="media/record-take.gif?v=b625bf2a"><img loading="lazy" decoding="async" width="768" height="432" src="media/record-take.webp?v=e5d0f31d" alt="Keyframes appear as the camera moves through the arches. Blender then plays back the recorded take."></div></div></figure>
 </section>
 
 <section class="dark" id="motion">
@@ -297,8 +297,8 @@ footer,.label{font-size:10px}
 <div class="intro"><h2>Add a little<br>camera shake.</h2><p>Start with your existing animation. Add <b>Camera Motion</b> to the camera, click <b>Browse and Apply Preset</b> and try one of 131 presets. Your original keyframes stay in place.</p></div>
 <figure class="clip sequence" id="clip-10">
 <div class="stage compare">
-<div class="layer" data-clip="media/10-orbit-clean.gif?v=75ed5464"><img loading="lazy" decoding="async" width="960" height="540" src="media/10-orbit-clean.webp" alt="The original smooth camera orbit"></div>
-<div class="layer" data-clip="media/11-orbit-shoulder.gif?v=ad7c992a"><img loading="lazy" decoding="async" width="960" height="540" src="media/11-orbit-shoulder.webp" alt="The same orbit with Shoulder Camera"></div>
+<div class="layer" data-clip="media/10-orbit-clean.gif?v=b2a85a94"><img loading="lazy" decoding="async" width="896" height="504" src="media/10-orbit-clean.webp?v=c8c3fb5c" alt="A straight push towards the ring at a constant speed"></div>
+<div class="layer" data-clip="media/11-orbit-shoulder.gif?v=6654dcac"><img loading="lazy" decoding="async" width="896" height="504" src="media/11-orbit-shoulder.webp?v=9e497e69" alt="The same push with Shoulder Camera"></div>
 <input type="range" min="0" max="100" value="50" aria-label="Compare Original with Shoulder Camera" aria-valuetext="50% Original, 50% Shoulder Camera">
 <span class="divider" aria-hidden="true"><span class="grip"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
 <span class="stamp">Original</span><span class="stamp right">Shoulder Camera</span>
@@ -306,13 +306,13 @@ footer,.label{font-size:10px}
 </div>
 <figcaption class="clipbar">Drag to compare</figcaption>
 </figure>
-<h3>Orbit around a subject</h3>
-<p>Watch the gap between the ring and the top of the frame. <b>Shoulder Camera</b> adds the small corrections you make when filming by hand.</p>
+<h3>A slow push towards the ring</h3>
+<p>The original camera moves straight ahead with linear interpolation. Watch the centre of the ring drift as <b>Shoulder Camera</b> adds a gentle sway. <b>Influence</b> is set to 1.25.</p>
 <div class="break"></div>
 <figure class="clip sequence" id="clip-12">
 <div class="stage compare">
-<div class="layer" data-clip="media/12-yard-clean.gif?v=f03c6ed9"><img loading="lazy" decoding="async" width="960" height="540" src="media/12-yard-clean.webp" alt="Rising above the barrier without shake"></div>
-<div class="layer" data-clip="media/13-yard-shake.gif?v=5a69cc24"><img loading="lazy" decoding="async" width="960" height="540" src="media/13-yard-shake.webp" alt="Rising above the barrier with Light Shake"></div>
+<div class="layer" data-clip="media/12-yard-clean.gif?v=5059f5fc"><img loading="lazy" decoding="async" width="832" height="468" src="media/12-yard-clean.webp?v=ea7a5e85" alt="A steady move towards the orange barrier"></div>
+<div class="layer" data-clip="media/13-yard-shake.gif?v=e8debd5a"><img loading="lazy" decoding="async" width="832" height="468" src="media/13-yard-shake.webp?v=eac4e8df" alt="The same move with Light Shake"></div>
 <input type="range" min="0" max="100" value="50" aria-label="Compare Original with Light Shake" aria-valuetext="50% Original, 50% Light Shake">
 <span class="divider" aria-hidden="true"><span class="grip"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
 <span class="stamp">Original</span><span class="stamp right">Light Shake</span>
@@ -320,8 +320,8 @@ footer,.label{font-size:10px}
 </div>
 <figcaption class="clipbar">Drag to compare</figcaption>
 </figure>
-<h3>Rise above the barrier</h3>
-<p>Follow the edge of the crane as the camera rises. This shot uses <b>Light Shake</b> with <b>Influence</b> at 1.55. Set it to zero to see the original move.</p>
+<h3>Approach the barrier</h3>
+<p>Watch the top edge of the orange barrier as the camera moves forward at a constant speed. <b>Light Shake</b> adds short, quick movements. Here, <b>Influence</b> is set to 1.9.</p>
 <details><summary>Inside the preset browser</summary>
 <div class="frame"><img loading="lazy" src="media/motion.png" data-gif="motion" alt="Animated preset browser in Blender"></div>
 <div class="trio">
