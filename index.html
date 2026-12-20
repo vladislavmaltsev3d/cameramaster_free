@@ -182,15 +182,22 @@ footer,.label{font-size:10px}
 @media(max-width:680px){
 .demos{grid-template-columns:1fr}
 }
-#follow{background:#fff;text-align:center}
-#follow h2{font-size:clamp(36px,5.6vw,68px)}
-#follow p{max-width:60ch;margin:18px auto 0;text-wrap:pretty}
-#follow .shop-guide{display:block;max-width:1000px;margin:24px auto 0}
-#follow .shop-guide:focus-visible{outline:3px solid #6200ee}
-#follow .shop-link{display:inline-block;margin-top:16px;font-weight:bold}
-@media(max-width:600px){
-  #follow .shop-guide{overflow:hidden}
-  #follow img{width:140%;max-width:none;margin-left:-20%}
+#follow{width:min(100%,1000px);aspect-ratio:10/3;margin:0 auto;padding:0;border:0;background:#fff;container-type:inline-size}
+#follow .shop-guide{display:grid;grid-template-columns:59% 41%;align-items:center;height:100%;text-decoration:none}
+#follow .shop-guide:focus-visible{outline:3px solid #6200ee;outline-offset:-3px}
+#follow .shop-copy{padding-left:4cqw}
+#follow h2{font-size:4.15cqw;letter-spacing:-.05em;line-height:1.04}
+#follow p{font-size:1.85cqw;line-height:1.37;margin:1.45cqw 0;text-wrap:pretty}
+#follow .shop-link{font-size:1.75cqw;font-weight:bold;text-decoration:underline;text-underline-offset:.2em}
+#follow .shop-guide:hover .shop-link{color:#6200ee}
+#follow .shop-shot{overflow:hidden}
+#follow img{width:181%;max-width:none;margin-left:-51%}
+#follow .short-copy{display:none}
+@container (max-width:680px){
+  #follow .full-copy,#follow .shop-link{display:none}
+  #follow .short-copy{display:block;font-size:3.05cqw;line-height:1.18;margin:1.35cqw 0 0}
+  #follow h2{font-size:4.9cqw}
+  #follow h2 span{display:none}
 }
 </style>
 <link rel="stylesheet" href="showcase.css?v=3">
@@ -355,12 +362,15 @@ footer,.label{font-size:10px}
 </figure>
 </section>
 <section id="follow" aria-labelledby="follow-title">
-  <h2 id="follow-title">Follow Lazy3D on Superhive</h2>
-  <p>I’m releasing two more free products over December and January. I’ll email my followers when each one goes live. To get those announcements and updates, click <strong>Follow</strong> under Lazy3D on the right side of the product page and make sure creator emails are enabled.</p>
   <a class="shop-guide" href="https://superhivemarket.com/creators/lazy3d" target="_blank" rel="noopener noreferrer">
-    <img src="lazy3d-follow.jpg" width="1000" height="300" loading="lazy" alt="Visit my Lazy3D shop on Superhive. The red arrow points to Follow, just below Visit Website.">
+    <div class="shop-copy">
+      <h2 id="follow-title">Follow Lazy3D<span> on Superhive</span></h2>
+      <p class="full-copy">I’m releasing two more free products over December and January. Click <strong>Follow</strong> under Lazy3D on the right and enable creator emails. I’ll email you when each one goes live so you don’t miss a free asset or an important update.</p>
+      <p class="short-copy">Two more free releases in December and January. Enable creator emails for updates.</p>
+      <span class="shop-link">Visit my Superhive shop ↗</span>
+    </div>
+    <div class="shop-shot"><img src="lazy3d-follow.jpg" width="1000" height="300" loading="lazy" alt="The red arrow points to Follow below Visit Website."></div>
   </a>
-  <a class="shop-link" href="https://superhivemarket.com/creators/lazy3d" target="_blank" rel="noopener noreferrer">Visit my Superhive shop ↗</a>
 </section>
 <section id="sale">
 <header class="holiday-head">
