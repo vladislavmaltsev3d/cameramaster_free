@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  // The showcase GIFs use 20 fps and keep the previous frame under transparent
+  // The showcase GIFs keep the previous frame under transparent
   // pixels. Decode complete frames as they arrive instead of waiting for 20 MB.
   async function* frames(url, signal) {
     const response = await fetch(url, {signal});
@@ -65,6 +65,7 @@
   function player(stage) {
     const layers = [...stage.querySelectorAll('.layer')];
     const slider = stage.querySelector('input');
+    const frameTime = 1000 / Number(stage.dataset.fps || 20);
     if (slider) setupSlider(stage,slider);
     let session, running = false, timer, request, deadline;
     function release() {
@@ -94,7 +95,7 @@
       });
       session.images=null;
       stage.classList.add('painted');
-      deadline=Math.max(deadline+50,performance.now());
+      deadline=Math.max(deadline+frameTime,performance.now());
       timer=setTimeout(prepare,Math.max(0,deadline-performance.now()-10));
     }
     async function prepare() {

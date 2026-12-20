@@ -175,20 +175,15 @@ footer,.label{font-size:10px}
 .demos img,.trio img,#focus img{aspect-ratio:16/9;object-fit:cover}
 .after{margin-top:36px;border-top:1px solid #777;padding-top:24px}
 .after p{max-width:65ch}
-#styles .demos{grid-template-columns:repeat(6,1fr)}
-#styles figure{grid-column:span 2}
-#styles figure:nth-child(4){grid-column:2/4}
-#styles figure:last-child{grid-column:4/6;width:100%}
 #record{padding-block:36px}
 #record h2{font-size:clamp(34px,5vw,58px)}
 #record p{font-size:.92em}
 @media(max-width:680px){
-.demos,#styles .demos{grid-template-columns:1fr}
-#styles .demos figure{grid-column:auto}
+.demos{grid-template-columns:1fr}
 }
 </style>
-<link rel="stylesheet" href="showcase.css?v=2">
-<script defer src="showcase.js?v=2"></script>
+<link rel="stylesheet" href="showcase.css?v=3">
+<script defer src="showcase.js?v=3"></script>
 </head>
 <body>
 <main id="top">
@@ -239,12 +234,6 @@ footer,.label{font-size:10px}
 <div class="stage"><div class="layer" data-clip="media/06-prone.gif?v=dac43b7d"><img loading="lazy" decoding="async" width="960" height="540" src="media/06-prone.webp" alt="Crawling beneath the lowest opening"></div></div>
 <figcaption>Go prone</figcaption><p>Press <b>Z</b> to crawl through the lowest gap. Press it again once you’re clear.</p></figure>
 </div>
-<details><summary>More movement examples</summary><div class="old-demos"><figure><div class="frame"><img loading="lazy" src="media/stride.jpg" data-gif="stride" alt="Steps"></div><figcaption>Steps</figcaption></figure>
-<figure><div class="frame"><img loading="lazy" src="media/zoom.jpg" data-gif="zoom" alt="Zoom"></div><figcaption>Zoom</figcaption></figure>
-<figure><div class="frame"><img loading="lazy" src="media/run.jpg" data-gif="run" alt="Run"></div><figcaption>Run</figcaption></figure>
-<figure><div class="frame"><img loading="lazy" src="media/low.jpg" data-gif="low" alt="Get low"></div><figcaption>Get low</figcaption></figure>
-<figure><div class="frame"><img loading="lazy" src="media/focus.jpg" data-gif="focus" alt="Focus"></div><figcaption>Focus</figcaption></figure></div>
-<p class="after">Hold <b>Q</b> or <b>E</b> to lean around a corner. Press <b>G</b> to switch on the flashlight and hold it while scrolling to adjust the brightness.</p></details>
 </section>
 <section class="split" id="focus">
 <div><span class="label">Quick Focus</span><h2>Follow<br>the eye.</h2>
@@ -268,13 +257,28 @@ footer,.label{font-size:10px}
 </div>
 <figcaption class="clipbar">Drag to compare</figcaption>
 </figure>
-<details><summary>Five more ways to walk</summary><div class="demos">
-<figure><div class="frame"><img loading="lazy" src="media/GIMBAL.jpg" data-gif="GIMBAL" alt="Gimbal"></div><figcaption>Gimbal</figcaption><p>Glide past the columns with barely a bounce.</p></figure>
-<figure><div class="frame"><img loading="lazy" src="media/NATURAL.jpg" data-gif="NATURAL" alt="Natural"></div><figcaption>Natural</figcaption><p>A relaxed pace with a little movement at each step.</p></figure>
-<figure><div class="frame"><img loading="lazy" src="media/HANDHELD.jpg" data-gif="HANDHELD" alt="Handheld"></div><figcaption>Handheld</figcaption><p>Feel the sway of the operator’s shoulders.</p></figure>
-<figure><div class="frame"><img loading="lazy" src="media/ACTION.jpg" data-gif="ACTION" alt="Action"></div><figcaption>Action</figcaption><p>A faster pace and a much more pronounced step.</p></figure>
-<figure><div class="frame"><img loading="lazy" src="media/PRECISION.jpg" data-gif="PRECISION" alt="Precision"></div><figcaption>Precision</figcaption><p>Move slowly into position with camera shake turned off.</p></figure>
-</div></details>
+<div class="walk-presets" aria-labelledby="walk-title">
+<h3 id="walk-title">10 motion presets</h3>
+<p>Same path, same four seconds. Watch the orange gates to see how far each step takes you.</p>
+<div class="stage walk-strip" data-fps="15">
+<figure class="walk-example">
+<div class="frame"><div class="layer" data-clip="media/walk-precision.gif"><img loading="lazy" decoding="async" width="320" height="180" src="media/walk-precision.webp" alt="Precision walk through the orange gates"></div></div>
+<figcaption>Precision</figcaption>
+<p>A slow, steady walk with no added shake.</p>
+</figure>
+<figure class="walk-example">
+<div class="frame"><div class="layer" data-clip="media/walk-heavy-gear.gif"><img loading="lazy" decoding="async" width="320" height="180" src="media/walk-heavy-gear.webp" alt="Heavy Gear walk through the orange gates"></div></div>
+<figcaption>Heavy Gear</figcaption>
+<p>Each footfall gives the camera a heavier bounce.</p>
+</figure>
+<figure class="walk-example">
+<div class="frame"><div class="layer" data-clip="media/walk-parkour.gif"><img loading="lazy" decoding="async" width="320" height="180" src="media/walk-parkour.webp" alt="Parkour walk through the orange gates"></div></div>
+<figcaption>Parkour</figcaption>
+<p>Long, quick strides carry you past the gates.</p>
+</figure>
+</div>
+<p class="more-presets">Try these and many more in <b>Pick Motion Preset</b>.</p>
+</div>
 </section>
 <section class="dark split" id="gamepad">
 <div><span class="label">Mouse &amp; keyboard · Xbox · PlayStation</span><h2>Both hands<br>on the shot.</h2><p>Prefer a gamepad? Pick it up mid-shot. The hints switch as soon as you use the sticks or buttons.</p><p>Steer with one stick and look around with the other. Click the left stick to play the timeline. Click the right stick to start or stop recording.</p><p>Hold both shoulder buttons to see your controls right in the viewport.</p></div>
@@ -342,22 +346,6 @@ footer,.label{font-size:10px}
 <figcaption class="clipbar">Drag to compare</figcaption>
 </figure>
 </section>
-<section id="replays">
-<div class="intro"><h2>Full takes.</h2><p>Watch both runs side by side, or replay a shot from start to finish before and after the effect. Each comparison is a single GIF.</p></div>
-<figure class="clip reel" id="clip-16">
-<div class="stage wide"><div class="layer" data-clip="media/16-running-presets.gif"><img loading="lazy" decoding="async" width="1280" height="360" src="media/16-running-presets.webp" alt="Soft Step and Bodycam playing side by side"></div></div>
-<figcaption>Soft Step and Bodycam</figcaption></figure>
-<div class="demos">
-<figure class="clip " id="clip-17">
-<div class="stage"><div class="layer" data-clip="media/17-orbit-before-after.gif?v=6cc105f8"><img loading="lazy" decoding="async" width="640" height="360" src="media/17-orbit-before-after.webp" alt="Orbit with and without Shoulder Camera"></div></div>
-<figcaption>Shoulder Camera</figcaption></figure>
-<figure class="clip " id="clip-18">
-<div class="stage"><div class="layer" data-clip="media/18-yard-before-after.gif?v=97c431e4"><img loading="lazy" decoding="async" width="672" height="378" src="media/18-yard-before-after.webp" alt="Crane shot with and without Light Shake"></div></div>
-<figcaption>Light Shake</figcaption></figure>
-<figure class="clip " id="clip-19">
-<div class="stage"><div class="layer" data-clip="media/19-tracking-before-after.gif?v=5b614f9d"><img loading="lazy" decoding="async" width="800" height="450" src="media/19-tracking-before-after.webp" alt="Train before and after applying Locked Subject"></div></div>
-<figcaption>Locked Subject</figcaption></figure>
-</div></section>
 <section id="sale">
 <header class="holiday-head">
   <div>
