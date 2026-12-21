@@ -10,8 +10,7 @@
 :root{--ink:#141516;--paper:#e6e6e5;--line:#bcbdbd;--g:clamp(18px,4vw,48px)}
 body{margin:0;color:var(--ink);font:clamp(16px,1.7vw,20px)/1.44 Arial,Helvetica,sans-serif;letter-spacing:-.025em}
 main{margin:auto;max-width:1200px;background:var(--paper);overflow:hidden}
-footer,.label,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.025em;text-transform:uppercase}
-footer{margin:0 var(--g);padding:18px 0;border-bottom:1px solid}
+.label,figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px/1.4 'SFMono-Regular',Consolas,monospace;letter-spacing:.025em;text-transform:uppercase}
 
 a{color:inherit;text-underline-offset:4px}
 a:hover{text-decoration-thickness:2px}
@@ -52,10 +51,9 @@ figcaption{padding:12px 0 0;font-size:11px}
 .trio p,.pair p{font-size:.9em;margin-top:6px}
 .steps{margin-top:34px;border-top:1px solid}
 .steps p{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:24% 1fr;gap:10px}
-footer{border:0;border-top:1px solid}
 @media(max-width:680px){
 .intro,.split{grid-template-columns:1fr}.intro p{max-width:none}.pair{grid-template-columns:1fr}
-footer,.label{font-size:10px}
+.label{font-size:10px}
 .trio{grid-template-columns:1fr}.trio figure{display:grid;grid-template-columns:45% 1fr;gap:0 12px}.trio .frame{grid-row:span 2;align-self:start}.trio figcaption{padding:0;align-items:end}
 
 .frame{border-radius:10px}.hero img{aspect-ratio:16/9}
@@ -218,7 +216,7 @@ footer,.label{font-size:10px}
 </figure>
 </section>
 
-<a class="sale" id="christmas" href="#sale" aria-label="Lazy3D Christmas Sale — 60% OFF all add-ons. View the offers">
+<a class="sale" id="christmas" href="https://superhivemarket.com/creators/lazy3d" target="_blank" rel="noopener noreferrer" aria-label="Lazy3D Christmas Sale — 60% OFF all add-ons. View the offers">
   <span class="sale-art sale-tree"><img src="media/Tree-Gifts-web-1000.webp" width="1000" height="1105" alt=""></span>
   <i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
   <i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
@@ -418,7 +416,6 @@ footer,.label{font-size:10px}
 <img loading="lazy" decoding="async" alt="" src="covers/physical-water-fx.jpg">
 <b>Physical Water FX</b><small>Build a water surface for a quiet lake or an open sea.</small></a>
 </div></section>
-<footer><span>Camera Motion+ by Lazy3D</span><a href="#top">Back to top ↑</a></footer>
 </main>
 <script>
 (() => {
