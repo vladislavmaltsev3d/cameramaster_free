@@ -134,7 +134,11 @@ figcaption{padding:12px 0 0;font-size:11px}
   .glint:nth-of-type(2),.glint:nth-of-type(3){display:none}
 }
 .gift{font-weight:bold;margin-bottom:12px}
-#sale{background:#f5f4f0}
+#sale{background:#f5f4f0;padding-bottom:0}
+.sale-reminder{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:22px calc(-1 * var(--g)) 0;padding:12px 14px;background:linear-gradient(105deg,#bd063b,#db0a40,#bd063b);color:#fff9ed;text-decoration:none;text-align:center;line-height:1.2}
+.sale-reminder strong{font-size:clamp(16px,2.4vw,23px);letter-spacing:-.025em}
+.sale-reminder span{font-size:clamp(14px,1.9vw,18px)}
+.sale-reminder:hover span{text-decoration:underline}
 #sale .holiday-head{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:3%;margin-bottom:clamp(22px,3vw,40px)}
 .holiday-head h2{color:#b00739;font-size:clamp(38px,6.65vw,82px);letter-spacing:-.06em}
 .holiday-head strong{display:block;color:#ce063f;font-size:1.43em;letter-spacing:-.075em;line-height:1}
@@ -415,7 +419,12 @@ figcaption{padding:12px 0 0;font-size:11px}
 <a href="https://superhivemarket.com/products/physical-water-deluxe" target="_blank" rel="noopener noreferrer">
 <img loading="lazy" decoding="async" alt="" src="covers/physical-water-fx.jpg">
 <b>Physical Water FX</b><small>Build a water surface for a quiet lake or an open sea.</small></a>
-</div></section>
+</div>
+<a class="sale-reminder" href="https://superhivemarket.com/creators/lazy3d" target="_blank" rel="noopener noreferrer">
+  <strong>60% OFF EVERYTHING</strong>
+  <span>Through <time datetime="2027-01-02">January 2, 2027</time> ↗</span>
+</a>
+</section>
 </main>
 <script>
 (() => {
